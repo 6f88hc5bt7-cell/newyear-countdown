@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  2027 跨年倒计时 · 丁未羊年
+  ©m 2026 中国车长 (China Train Captain)
+  Copyright ©m 2026 China Train Captain.
+  Released under the MIT License · 详见 LICENSE 文件
+  本项目已开源，欢迎学习、使用与二次开发，请保留版权声明。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="2027 跨年倒计时：实时倒计时、全球跨年接力、丁未羊年历法、世界跨年习俗、跨年祝福语、仪式清单与心愿墙。">
+<meta name="author" content="中国车长">
+<meta name="copyright" content="©m 2026 中国车长 · MIT License">
+<meta name="license" content="MIT">
+<meta name="rights" content="©m 2026 中国车长 (China Train Captain). Released under the MIT License.">
+<title>2027 跨年倒计时 · 丁未羊年</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+/* ============================================================
+   ©m 2026 中国车长 (China Train Captain) · MIT License 开源
+   Copyright ©m 2026 China Train Captain. Released under the MIT License.
+   ============================================================ */
+:root{
+  --bg:#05060f;
+  --ink:#f4f1ea;
+  --ink-dim:#b9b9c8;
+  --ink-faint:#7c7f96;
+  --gold:#f6c76b;
+  --rose:#ff6b9a;
+  --cyan:#74e0ff;
+  --violet:#a78bfa;
+  --line:rgba(255,255,255,.11);
+  --glass:rgba(255,255,255,.045);
+  --radius:20px;
+  --font-cn:"SimSun","宋体","Songti SC","STSong",serif;
+  --font-num:"Consolas","SF Mono","JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 820px at 50% -12%, #1d1b40 0%, rgba(29,27,64,0) 62%),
+    radial-gradient(900px 620px at 88% 6%, rgba(255,107,154,.13), rgba(255,107,154,0) 62%),
+    radial-gradient(900px 700px at 6% 34%, rgba(116,224,255,.10), rgba(116,224,255,0) 62%),
+    radial-gradient(900px 700px at 92% 78%, rgba(167,139,250,.10), rgba(167,139,250,0) 62%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-cn);
+  font-size:16px;
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(246,199,107,.35);color:#fff}
+a{color:inherit}
+button{font-family:inherit}
+canvas#stars,canvas#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+canvas#stars{z-index:0}
+canvas#fireworks{z-index:160}
+
+/* ---------- 导航 ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(6,7,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.14em;text-decoration:none;font-weight:700;white-space:nowrap}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+.nav-links{display:flex;gap:26px;font-size:14px;letter-spacing:.08em;margin-left:auto}
+.hz-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid rgba(116,224,255,.28);background:rgba(116,224,255,.06);font-family:var(--font-num);font-size:11px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap;transition:color .3s,border-color .3s,background .3s}
+.hz-badge i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:pulse 2.4s ease-in-out infinite}
+.hz-badge.low{border-color:rgba(255,160,120,.45);background:rgba(255,160,120,.08);color:#ffb37a}
+.fs-open-btn{flex:none;padding:5px 14px;border-radius:999px;border:1px solid rgba(246,199,107,.4);background:rgba(246,199,107,.08);color:var(--gold);font-family:var(--font-cn);font-size:12px;letter-spacing:.12em;cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s}
+.fs-open-btn:hover{background:rgba(246,199,107,.18);border-color:rgba(246,199,107,.7);transform:translateY(-1px)}
+.nav-links a{text-decoration:none;color:var(--ink-dim);transition:color .2s;position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .28s;transform-origin:left}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ---------- 通用 ---------- */
+main{position:relative;z-index:2}
+.section{max-width:1180px;margin:0 auto;padding:110px 24px 0}
+.sec-head{margin-bottom:44px;max-width:760px}
+.sec-kicker{font-family:var(--font-num);font-size:12px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.25;letter-spacing:.06em;font-weight:700}
+.sec-desc{margin-top:16px;color:var(--ink-dim);font-size:16px;max-width:680px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 24px 90px;overflow:hidden;text-align:center}
+.hero-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:var(--font-num);font-weight:700;font-size:clamp(190px,38vw,540px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(246,199,107,.11);pointer-events:none;user-select:none;white-space:nowrap}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:980px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:999px;border:1px solid rgba(246,199,107,.32);background:rgba(246,199,107,.07);font-size:13px;letter-spacing:.26em;color:var(--gold);margin-bottom:30px}
+.hero h1{font-size:clamp(46px,9.2vw,106px);line-height:1.08;letter-spacing:.08em;font-weight:700;background:linear-gradient(180deg,#fffaf0 0%,#f6c76b 46%,#ff7f9f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 40px rgba(246,199,107,.22))}
+.hero-sub{margin-top:22px;font-size:clamp(15px,1.6vw,18px);letter-spacing:.12em;color:var(--ink-dim)}
+.hero-sub strong{color:var(--ink);font-weight:400;font-family:var(--font-num);letter-spacing:.04em}
+.countdown{display:flex;align-items:flex-start;justify-content:center;gap:14px;margin:40px auto 8px;--fh:clamp(76px,9.6vw,112px);--fs:clamp(38px,6.2vw,68px)}
+.unit{position:relative;width:clamp(90px,13vw,156px);text-align:center}
+.flip{position:relative;width:100%;height:var(--fh);perspective:900px;font-family:var(--font-num);font-weight:700;font-size:var(--fs);line-height:1;color:#fff;border-radius:20px;background:#0d0f24;--card-bg:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.065) 46%,rgba(255,255,255,.03) 100%);box-shadow:0 24px 56px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.16)}
+.flip .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;display:flex;justify-content:center;background-color:#0d0f24;background-image:var(--card-bg);background-size:100% var(--fh);background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .half span{display:flex;align-items:center;justify-content:center;width:100%;height:var(--fh);letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(246,199,107,.55),0 0 8px rgba(246,199,107,.35)}
+.flip .top{top:0;align-items:flex-start;border-radius:20px 20px 0 0;background-position:0 0}
+.flip .bottom{bottom:0;align-items:flex-end;border-radius:0 0 20px 20px;background-position:0 100%}
+.flip .flip-top,.flip .flip-bottom{display:none}
+.flip.flipping .flip-top{display:flex;z-index:4;transform-origin:center bottom;will-change:transform;animation:flipTop .27s cubic-bezier(.37,0,.63,1) forwards}
+.flip.flipping .flip-bottom{display:flex;z-index:5;transform-origin:center top;will-change:transform;animation:flipBottom .27s .27s cubic-bezier(.37,0,.63,1) both}
+@keyframes flipTop{0%{transform:rotateX(0deg)}100%{transform:rotateX(-90deg)}}
+@keyframes flipBottom{0%{transform:rotateX(90deg)}100%{transform:rotateX(0deg)}}
+.unit .label{display:block;margin-top:14px;font-size:13px;letter-spacing:.4em;text-indent:.4em;color:var(--ink-dim)}
+.colon{font-family:var(--font-num);font-weight:700;font-size:clamp(24px,3.8vw,42px);line-height:1;padding-top:calc(var(--fh) / 2 - .5em);color:rgba(246,199,107,.55);animation:blink 2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.nowline{margin-top:18px;font-size:14px;letter-spacing:.12em;color:var(--ink-faint);font-family:var(--font-num)}
+.year-progress{max-width:600px;margin:38px auto 0;text-align:left}
+.yp-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;letter-spacing:.14em;color:var(--ink-dim);margin-bottom:10px}
+.yp-head span:last-child{font-family:var(--font-num);color:var(--gold);font-size:15px;letter-spacing:.04em}
+.yp-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.yp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#74e0ff,#a78bfa 40%,#f6c76b 78%,#ff6b9a);box-shadow:0 0 18px rgba(246,199,107,.6);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.yp-foot{display:flex;justify-content:space-between;margin-top:9px;font-size:12px;letter-spacing:.08em;color:var(--ink-faint);font-family:var(--font-num)}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;border:1px solid transparent;font-size:15px;letter-spacing:.1em;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;background:none;color:var(--ink)}
+.btn.primary{background:linear-gradient(135deg,#f9d27e,#ff9a5c 52%,#ff5f8f);color:#1c0d13;font-weight:700;box-shadow:0 12px 36px rgba(255,120,120,.34)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(255,120,120,.5)}
+.btn.ghost{border-color:var(--line);background:rgba(255,255,255,.035)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.075);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.4em;color:var(--ink-faint);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.scroll-hint i{display:block;width:1px;height:36px;background:linear-gradient(180deg,var(--ink-faint),transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero.celebrate h1{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 8px 60px rgba(255,170,120,.55))}}
+
+/* ---------- 统计条 ---------- */
+.stats-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:3}
+.stat{padding:24px 22px 22px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stat-num{font-family:var(--font-num);font-weight:700;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--gold);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.stat-num small{font-size:14px;font-weight:400;color:var(--ink-dim);margin-left:4px;letter-spacing:.08em;font-family:var(--font-cn)}
+.stat-label{margin-top:8px;font-size:13px;letter-spacing:.08em;color:var(--ink-dim);line-height:1.6}
+
+/* ---------- 卡片 ---------- */
+.card{position:relative;border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid var(--line);padding:28px 26px;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);opacity:.7}
+.card:hover{transform:translateY(-4px);border-color:rgba(246,199,107,.32);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+
+/* ---------- 全国跨年 ---------- */
+.my-city{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 38px;border-radius:24px;border:1px solid rgba(116,224,255,.34);background:linear-gradient(120deg,rgba(116,224,255,.12),rgba(167,139,250,.07) 45%,rgba(255,255,255,.02));overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.4);transition:border-color .4s,background .4s}
+.my-city-glow{position:absolute;right:-80px;top:-100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(116,224,255,.22),rgba(116,224,255,0) 65%);pointer-events:none}
+.my-city-main{position:relative;min-width:0}
+.my-city-topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.my-city-kicker{display:inline-block;font-size:12px;letter-spacing:.28em;color:var(--cyan)}
+.my-city-relocate{font-family:var(--font-cn);font-size:11px;letter-spacing:.1em;padding:4px 12px;border-radius:999px;border:1px solid rgba(116,224,255,.4);background:rgba(116,224,255,.08);color:var(--cyan);cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s}
+.my-city-relocate:hover{background:rgba(116,224,255,.2);border-color:rgba(116,224,255,.75)}
+.my-city-relocate:disabled{opacity:.45;cursor:default}
+.my-city-name{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.my-city-name #my-city-name{font-size:clamp(38px,5.2vw,62px);line-height:1.15;letter-spacing:.1em;font-weight:700;color:#fff}
+.my-city-tag{font-size:12px;letter-spacing:.12em;padding:3px 12px;border-radius:99px;border:1px solid rgba(116,224,255,.55);color:var(--cyan);background:rgba(116,224,255,.1);white-space:nowrap}
+.my-city-meta{margin-top:10px;font-size:14px;letter-spacing:.06em;color:var(--ink-dim)}
+.my-city-side{position:relative;text-align:right;flex:none}
+.my-city-badge{display:inline-block;font-size:12px;letter-spacing:.12em;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:var(--ink-dim);margin-bottom:10px}
+.my-city-cd{font-family:var(--font-num);font-size:clamp(20px,2.2vw,28px);letter-spacing:.02em;color:var(--gold);font-weight:700;white-space:nowrap}
+.my-city-hint{margin-top:8px;font-size:12px;letter-spacing:.08em;color:var(--ink-faint)}
+.my-city.done{border-color:rgba(246,199,107,.45);background:linear-gradient(120deg,rgba(246,199,107,.14),rgba(255,107,154,.06) 50%,rgba(255,255,255,.02))}
+.my-city.done .my-city-badge{border-color:rgba(246,199,107,.6);background:var(--gold);color:#1c1206;font-weight:700}
+
+.others{position:relative;margin-top:28px}
+.others-head{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:18px 24px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.045);cursor:pointer;list-style:none;transition:border-color .25s,background .25s;user-select:none}
+.others-head::-webkit-details-marker{display:none}
+.others-head:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.075)}
+.others::before,.others::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:#0a0c1e;z-index:1;pointer-events:none;transition:opacity .3s}
+.others::before{transform:translateY(9px) scale(.986);opacity:.85}
+.others::after{transform:translateY(18px) scale(.972);opacity:.5}
+.others[open]::before,.others[open]::after{display:none}
+.others-title{font-size:17px;letter-spacing:.1em;font-weight:700}
+.others-count{font-size:13px;color:var(--ink-faint);letter-spacing:.04em}
+.others-arrow{margin-left:auto;font-size:12px;letter-spacing:.2em;color:var(--ink-dim);display:inline-flex;align-items:center;gap:8px}
+.others-arrow::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.others[open] .others-arrow::after{transform:rotate(-135deg) translateY(-1px)}
+.others-body{padding:22px 2px 0;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.others-tools{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.others-tools input{flex:1;min-width:220px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-family:var(--font-cn);font-size:14px;letter-spacing:.06em;outline:none;transition:.25s}
+.others-tools input::placeholder{color:var(--ink-faint)}
+.others-tools input:focus{border-color:rgba(246,199,107,.55);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(246,199,107,.08)}
+.others-tip{font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}
+.prov-list{display:flex;flex-direction:column;gap:8px}
+.prov{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
+.prov[open]{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.035)}
+.prov-head{display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;list-style:none;user-select:none}
+.prov-head::-webkit-details-marker{display:none}
+.prov-name{font-size:16px;letter-spacing:.1em;font-weight:700}
+.prov-stat{font-size:12px;letter-spacing:.04em;color:var(--ink-faint)}
+.prov-head::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--ink-faint);border-bottom:1.5px solid var(--ink-faint);transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.prov[open] .prov-head::after{transform:rotate(-135deg) translateY(-1px)}
+.prov-body{display:flex;flex-wrap:wrap;gap:8px;padding:4px 18px 18px}
+.city-chip{font-family:var(--font-cn);font-size:14px;letter-spacing:.06em;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.city-chip:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.city-chip.lv2{font-size:13px;color:var(--ink-dim);border-style:dashed}
+.city-chip.cap{border-color:rgba(246,199,107,.32);color:var(--gold)}
+.city-chip.self{border-color:rgba(116,224,255,.7);border-style:solid;background:rgba(116,224,255,.14);color:#fff;font-weight:700}
+
+/* ---------- 羊年 ---------- */
+.grid-year{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.year-card{padding-top:34px}
+.year-no{position:absolute;right:20px;top:12px;font-family:var(--font-num);font-size:54px;font-weight:700;line-height:1;color:rgba(255,255,255,.055);letter-spacing:.02em}
+.year-card h3{font-size:20px;letter-spacing:.1em;margin-bottom:12px;color:var(--ink)}
+.year-card p{font-size:14.5px;color:var(--ink-dim);line-height:1.9}
+.year-card em{font-style:normal;color:var(--gold)}
+.year-card:nth-child(1) h3{color:var(--gold)}
+.year-card:nth-child(2) h3{color:var(--cyan)}
+.year-card:nth-child(3) h3{color:var(--rose)}
+.year-card:nth-child(4) h3{color:var(--violet)}
+.year-card:nth-child(5) h3{color:#8fe3b0}
+.year-card:nth-child(6) h3{color:#ffb37a}
+
+/* ---------- 习俗 ---------- */
+.grid-customs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.custom-card{display:flex;gap:20px;align-items:flex-start}
+.custom-idx{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-num);font-size:15px;font-weight:700;color:var(--gold);border:1px solid rgba(246,199,107,.32);background:rgba(246,199,107,.07)}
+.custom-card h3{font-size:18px;letter-spacing:.08em;margin-bottom:6px}
+.custom-card .place{font-size:12px;letter-spacing:.18em;color:var(--ink-faint);margin-bottom:8px;display:block}
+.custom-card p{font-size:14.5px;color:var(--ink-dim);line-height:1.9}
+
+/* ---------- 祝福语 ---------- */
+.bless-card{padding:56px 40px 44px;text-align:center;background:linear-gradient(180deg,rgba(246,199,107,.08),rgba(255,107,154,.04) 55%,rgba(255,255,255,.02))}
+.bless-quote{position:absolute;left:28px;top:6px;font-family:Georgia,serif;font-size:120px;line-height:1;color:rgba(246,199,107,.16);pointer-events:none;user-select:none}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.chip{font-family:var(--font-cn);font-size:13px;letter-spacing:.12em;padding:7px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink-dim);cursor:pointer;transition:.25s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1c1206;font-weight:700}
+.bless-text{font-size:clamp(22px,3.2vw,34px);line-height:1.75;letter-spacing:.08em;max-width:780px;margin:0 auto;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-wrap:balance;transition:opacity .3s,transform .3s}
+.bless-text.out{opacity:0;transform:translateY(8px)}
+.bless-meta{margin-top:20px;font-size:12px;letter-spacing:.3em;color:var(--ink-faint)}
+.bless-actions{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- 清单 ---------- */
+.ritual-wrap{display:grid;grid-template-columns:0.85fr 1.15fr;gap:20px;align-items:start}
+.ritual-side{padding:32px 28px}
+.ritual-side h3{font-size:22px;letter-spacing:.1em;margin-bottom:14px}
+.ritual-side p{font-size:14.5px;color:var(--ink-dim);line-height:1.95;margin-bottom:22px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring-num{font-family:var(--font-num);font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.ring-num small{font-size:15px;color:var(--ink-faint);font-weight:400}
+.ring-bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.ring-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.ritual-list{display:flex;flex-direction:column;gap:8px}
+.ritual-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);cursor:pointer;transition:.25s;user-select:none}
+.ritual-item:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.05)}
+.ritual-item input{position:absolute;opacity:0;pointer-events:none}
+.ritual-box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.32);display:flex;align-items:center;justify-content:center;transition:.25s;position:relative}
+.ritual-box::after{content:"";width:11px;height:6px;border-left:2px solid #1c1206;border-bottom:2px solid #1c1206;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .22s cubic-bezier(.2,1.4,.4,1)}
+.ritual-item .txt{font-size:15px;letter-spacing:.04em;color:var(--ink);transition:.25s;line-height:1.6}
+.ritual-item.done{border-color:rgba(246,199,107,.28);background:rgba(246,199,107,.05)}
+.ritual-item.done .ritual-box{background:var(--gold);border-color:var(--gold)}
+.ritual-item.done .ritual-box::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.ritual-item.done .txt{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:rgba(246,199,107,.5)}
+
+/* ---------- 心愿墙 ---------- */
+.wish-form{display:flex;gap:12px;margin-bottom:34px;flex-wrap:wrap}
+.wish-form input{flex:1;min-width:220px;padding:15px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-family:var(--font-cn);font-size:15px;letter-spacing:.06em;outline:none;transition:.25s}
+.wish-form input::placeholder{color:var(--ink-faint)}
+.wish-form input:focus{border-color:rgba(246,199,107,.55);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(246,199,107,.08)}
+.wish-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;min-height:60px}
+.note{position:relative;padding:22px 18px 14px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),var(--c);color:#2a2330;transform:rotate(var(--rot));box-shadow:0 16px 34px rgba(0,0,0,.4);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.note:hover{transform:rotate(0deg) translateY(-4px) scale(1.02);box-shadow:0 24px 46px rgba(0,0,0,.55);z-index:2}
+.note::before{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-50%) rotate(-2deg);width:64px;height:18px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.18)}
+.note-text{font-size:15.5px;line-height:1.75;letter-spacing:.04em;word-break:break-word}
+.note-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:var(--font-num);font-size:11px;color:rgba(42,35,48,.55)}
+.note-del{border:none;background:none;cursor:pointer;font-size:17px;line-height:1;color:rgba(42,35,48,.45);padding:2px 5px;border-radius:5px;transition:.2s}
+.note-del:hover{background:rgba(42,35,48,.12);color:#a02a3a}
+.wish-empty{padding:26px 0;color:var(--ink-faint);font-size:14px;letter-spacing:.1em}
+.wish-count{font-size:13px;color:var(--ink-faint);letter-spacing:.1em;margin-top:18px;font-family:var(--font-num)}
+
+/* ---------- 横屏倒计时 ---------- */
+body.fs-lock{overflow:hidden}
+.fs{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;padding:22px 34px;container-type:size;background:radial-gradient(1100px 760px at 50% 0%,#211f52 0%,rgba(33,31,82,0) 68%),radial-gradient(900px 620px at 86% 96%,rgba(255,107,154,.14),rgba(255,107,154,0) 62%),radial-gradient(820px 600px at 8% 80%,rgba(116,224,255,.10),rgba(116,224,255,0) 62%),#05060f;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden}
+.fs.on{opacity:1;visibility:visible}
+/* 竖屏握持时自动旋转 90° 成横屏显示 */
+.fs.rot{inset:auto;left:100vw;top:0;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;padding:20px 28px}
+.fs.rot{left:100dvw;width:100dvh;height:100dvw}
+.fs-bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-num);font-weight:700;font-size:min(48cqw,74cqh);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(246,199,107,.08);pointer-events:none;user-select:none;white-space:nowrap}
+.fs-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fs-brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:var(--ink-dim)}
+.fs-actions{display:flex;gap:10px}
+.fs-btn{font-family:var(--font-cn);font-size:13px;letter-spacing:.12em;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;transition:.25s}
+.fs-btn:hover{border-color:rgba(246,199,107,.5);color:var(--gold);background:rgba(246,199,107,.08)}
+.fs-main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;gap:clamp(10px,2cqh,22px)}
+.fs-title{font-size:clamp(28px,4.4cqw,60px);letter-spacing:.14em;font-weight:700;line-height:1.1;background:linear-gradient(180deg,#fffaf0,#f6c76b 46%,#ff7f9f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(246,199,107,.2))}
+.fs-sub{font-size:clamp(13px,1.5cqw,18px);letter-spacing:.16em;color:var(--ink-dim)}
+.fs-count{--fh:clamp(96px,26cqh,240px);--fs:clamp(54px,15cqh,150px);display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,1.6cqw,26px);margin:0}
+.fs-count .unit{width:clamp(120px,17cqw,300px)}
+.fs-count .flip{border-radius:clamp(16px,2.4cqw,32px)}
+.fs-count .flip .top{border-radius:clamp(16px,2.4cqw,32px) clamp(16px,2.4cqw,32px) 0 0}
+.fs-count .flip .bottom{border-radius:0 0 clamp(16px,2.4cqw,32px) clamp(16px,2.4cqw,32px)}
+.fs-count .unit .label{font-size:clamp(12px,1.6cqw,18px);letter-spacing:.5em;text-indent:.5em;margin-top:clamp(8px,1.6cqh,18px)}
+.fs-count .colon{font-size:clamp(24px,6cqh,64px);padding-top:calc(var(--fh) / 2 - .5em)}
+.fs-progress{width:min(760px,72cqw)}
+.fs-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.fs-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#74e0ff,#a78bfa 40%,#f6c76b 78%,#ff6b8f);box-shadow:0 0 18px rgba(246,199,107,.6);transition:width .6s}
+.fs-meta{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--font-num);font-size:13px;letter-spacing:.08em;color:var(--ink-dim)}
+.fs-meta span:first-child{color:var(--gold)}
+.fs-now{font-family:var(--font-num);font-size:13px;letter-spacing:.14em;color:var(--ink-faint)}
+.fs-foot{position:relative;z-index:2;display:flex;justify-content:center;gap:12px;font-size:12px;letter-spacing:.14em;color:var(--ink-faint)}
+@media (orientation:portrait){
+  .fs:not(.rot){padding:18px 16px}
+  .fs:not(.rot) .fs-top{gap:8px}
+  .fs:not(.rot) .fs-brand{font-size:11px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .fs:not(.rot) .fs-actions{flex:none;gap:6px}
+  .fs:not(.rot) .fs-btn{padding:6px 10px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+  .fs:not(.rot) .fs-count{--fh:clamp(76px,17cqw,120px);--fs:clamp(34px,10cqw,64px);gap:6px;width:100%}
+  .fs:not(.rot) .fs-count .unit{width:calc(25% - 5px)}
+  .fs:not(.rot) .fs-count .colon{display:none}
+  .fs:not(.rot) .fs-title{font-size:clamp(26px,7cqw,42px)}
+  .fs:not(.rot) .fs-progress{width:88cqw}
+  .fs:not(.rot) .fs-now{font-size:11px;letter-spacing:.04em}
+}
+
+/* ---------- 页脚 ---------- */
+.footer{position:relative;z-index:2;margin-top:120px;border-top:1px solid var(--line);padding:44px 24px 56px;text-align:center;background:rgba(4,5,12,.5)}
+.footer-line{font-size:15px;letter-spacing:.24em;color:var(--ink-dim)}
+.footer-line b{color:var(--gold);font-weight:400}
+.footer-sub{margin-top:12px;font-size:12px;letter-spacing:.14em;color:var(--ink-faint);font-family:var(--font-num)}
+.footer-copy{margin-top:10px;font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
+.footer a{display:inline-block;margin-top:22px;font-size:13px;letter-spacing:.2em;color:var(--ink-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:2px;transition:.2s}
+.footer a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- 浮动按钮 / toast ---------- */
+.fab{position:fixed;right:22px;bottom:24px;z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,199,107,.4);background:rgba(12,12,28,.8);backdrop-filter:blur(10px);color:var(--gold);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}
+.fab:hover{transform:translateY(-3px) rotate(18deg);box-shadow:0 16px 40px rgba(246,199,107,.3)}
+.toast{position:fixed;left:50%;bottom:42px;transform:translate(-50%,20px);z-index:200;padding:11px 26px;border-radius:999px;background:rgba(246,199,107,.95);color:#1c1206;font-size:14px;letter-spacing:.1em;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-height:820px){.scroll-hint{display:none}}
+@media (max-height:560px){
+  .hero{min-height:auto;padding:78px 24px 44px}
+  .eyebrow{margin-bottom:14px;padding:6px 16px;font-size:11px}
+  .hero h1{font-size:clamp(30px,5.6vw,52px)}
+  .hero-sub{margin-top:10px;font-size:14px}
+  .countdown{margin:20px auto 4px;--fh:clamp(56px,19vh,88px);--fs:clamp(28px,8.4vh,48px)}
+  .nowline{margin-top:10px}
+  .year-progress{margin-top:20px}
+  .hero-actions{margin-top:22px}
+  .stats{margin-top:0}
+}
+@media (max-width:960px){
+  .nav-links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-year{grid-template-columns:repeat(2,1fr)}
+  .ritual-wrap{grid-template-columns:1fr}
+  .my-city{flex-direction:column;align-items:flex-start;padding:26px 22px;gap:18px}
+  .my-city-side{text-align:left}
+  .my-city-hint{margin-top:6px}
+  .others-head{padding:16px 18px}
+}
+@media (max-width:640px){
+  .section{padding:84px 18px 0}
+  .hero{padding:104px 18px 84px}
+  .countdown{gap:8px;--fh:clamp(64px,17vw,84px);--fs:clamp(32px,9vw,48px)}
+  .colon{display:none}
+  .nowline{font-size:12px;letter-spacing:.04em}
+  .unit{width:calc(25% - 6px)}
+  .flip{border-radius:14px}
+  .flip .top{border-radius:14px 14px 0 0}
+  .flip .bottom{border-radius:0 0 14px 14px}
+  .unit .label{letter-spacing:.18em;text-indent:.18em;font-size:12px}
+  .grid-year,.grid-customs{grid-template-columns:1fr}
+  .bless-card{padding:46px 22px 34px}
+  .bless-quote{font-size:84px;left:14px}
+  .stat{padding:18px 16px}
+  .wish-board{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .others-head{gap:10px;padding:14px 16px}
+  .others-title{flex:none;font-size:16px;white-space:nowrap}
+  .others-count{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .others-arrow{flex:none;white-space:nowrap;font-size:11px}
+  .hz-badge{display:none}
+  .eyebrow{font-size:11px;letter-spacing:.08em;padding:6px 14px;gap:6px}
+  .hero-sub{font-size:13px;letter-spacing:.04em}
+  .nav-inner{padding-left:max(18px, env(safe-area-inset-left));padding-right:max(18px, env(safe-area-inset-right))}
+  .fab{right:max(18px, calc(env(safe-area-inset-right) + 6px));bottom:max(20px, calc(env(safe-area-inset-bottom) + 8px))}
+  .toast{bottom:86px}
+}
+@media (max-width:360px){
+  .hero-sub{font-size:12px;letter-spacing:.02em}
+  .hero h1{letter-spacing:.04em}
+  .unit .label{letter-spacing:.1em;text-indent:.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>2027 跨年倒计时</a>
+    <div class="nav-links">
+      <a href="#relay">全国跨年</a>
+      <a href="#year">羊年历法</a>
+      <a href="#customs">跨年习俗</a>
+      <a href="#blessings">祝福语</a>
+      <a href="#ritual">仪式清单</a>
+      <a href="#wishes">心愿墙</a>
+    </div>
+    <span class="hz-badge" id="hz-badge" title="按 120Hz 适配 · 实时渲染帧率监测"><i></i><span id="hz-text">120Hz</span></span>
+    <button class="fs-open-btn" id="fs-open" type="button" title="切换到横屏倒计时">横屏倒计时</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-ghost" aria-hidden="true">2027</div>
+    <div class="hero-inner">
+      <p class="eyebrow">2026 → 2027 · 丁未羊年 · 红羊年</p>
+      <h1 id="hero-title">跨年倒计时</h1>
+      <p class="hero-sub" id="hero-sub">距离 <strong>2027 年 1 月 1 日 00:00:00</strong> 还有</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="unit">
+          <div class="flip" id="cd-d" data-val="00">
+            <div class="half top static-top"><span>00</span></div>
+            <div class="half bottom static-bottom"><span>00</span></div>
+            <div class="half top flip-top"><span>00</span></div>
+            <div class="half bottom flip-bottom"><span>00</span></div>
+          </div>
+          <span class="label">天</span>
+        </div>
+        <span class="colon">:</span>
+        <div class="unit">
+          <div class="flip" id="cd-h" data-val="00">
+            <div class="half top static-top"><span>00</span></div>
+            <div class="half bottom static-bottom"><span>00</span></div>
+            <div class="half top flip-top"><span>00</span></div>
+            <div class="half bottom flip-bottom"><span>00</span></div>
+          </div>
+          <span class="label">时</span>
+        </div>
+        <span class="colon">:</span>
+        <div class="unit">
+          <div class="flip" id="cd-m" data-val="00">
+            <div class="half top static-top"><span>00</span></div>
+            <div class="half bottom static-bottom"><span>00</span></div>
+            <div class="half top flip-top"><span>00</span></div>
+            <div class="half bottom flip-bottom"><span>00</span></div>
+          </div>
+          <span class="label">分</span>
+        </div>
+        <span class="colon">:</span>
+        <div class="unit">
+          <div class="flip" id="cd-s" data-val="00">
+            <div class="half top static-top"><span>00</span></div>
+            <div class="half bottom static-bottom"><span>00</span></div>
+            <div class="half top flip-top"><span>00</span></div>
+            <div class="half bottom flip-bottom"><span>00</span></div>
+          </div>
+          <span class="label">秒</span>
+        </div>
+      </div>
+      <p class="nowline" id="nowline">—</p>
+
+      <div class="year-progress">
+        <div class="yp-head"><span>2026 年度进度</span><span id="yp-pct">0.00%</span></div>
+        <div class="yp-bar"><i id="yp-fill"></i></div>
+        <div class="yp-foot"><span>2026.01.01</span><span id="yp-left">还剩 — 天</span><span>2027.01.01</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn primary" id="btn-fireworks" type="button">放一场烟花</button>
+        <a class="btn ghost" href="#blessings">挑一句祝福</a>
+      </div>
+    </div>
+    <div class="scroll-hint">向下滚动<i></i></div>
+  </section>
+
+  <!-- ============ 统计 ============ -->
+  <div class="stats-wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num" id="st-passed">—<small>天</small></div><div class="stat-label">2026 已经走过的日子</div></div>
+      <div class="stat"><div class="stat-num" id="st-left">—<small>天</small></div><div class="stat-label">距离 2027 年元旦还有</div></div>
+      <div class="stat"><div class="stat-num" id="st-cny">—<small>天</small></div><div class="stat-label">距离丁未羊年春节（2 月 6 日）还有</div></div>
+      <div class="stat"><div class="stat-num">365<small>天</small></div><div class="stat-label">2027 年是平年，农历羊年 354 天</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 全国跨年 ============ -->
+  <section class="section" id="relay">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Countdown Across China</p>
+      <h2>全国跨年同庆</h2>
+      <p class="sec-desc">中国全境统一使用北京时间（UTC+8）。全国 700 余座城市——地级市与县级市——会在同一秒迎来 2027。页面已按你的定位标出所在城市，其余城市收在下方，需要时展开查看。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="my-city" id="my-city">
+        <div class="my-city-glow" aria-hidden="true"></div>
+        <div class="my-city-main">
+          <div class="my-city-topline">
+            <span class="my-city-kicker" id="my-city-kicker">正在请求定位…</span>
+            <button class="my-city-relocate" id="my-city-relocate" type="button">重新定位</button>
+          </div>
+          <div class="my-city-name"><span id="my-city-name">—</span><span class="my-city-tag">你在这里</span></div>
+          <div class="my-city-meta" id="my-city-meta">—</div>
+        </div>
+        <div class="my-city-side">
+          <div class="my-city-badge" id="my-city-badge">倒计时</div>
+          <div class="my-city-cd" id="my-city-cd">—</div>
+          <div class="my-city-hint">点击下方城市可切换</div>
+        </div>
+      </div>
+
+      <details class="others" id="others">
+        <summary class="others-head">
+          <span class="others-title">全国其他城市</span>
+          <span class="others-count" id="others-count">—</span>
+          <span class="others-arrow">展开</span>
+        </summary>
+        <div class="others-body">
+          <div class="others-tools">
+            <input id="city-search" type="text" placeholder="搜索城市名或省份…" aria-label="搜索城市" autocomplete="off">
+            <span class="others-tip" id="others-tip">点击任意城市可设为「我所在的城市」</span>
+          </div>
+          <div class="prov-list" id="prov-list"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 羊年 ============ -->
+  <section class="section" id="year">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Year of the Goat · Dingwei</p>
+      <h2>2027 · 丁未红羊年</h2>
+      <p class="sec-desc">2027 年的农历是丁未年，生肖属羊。这一年有几个颇为特别的历法看点，值得在跨年前先了解一番。</p>
+    </div>
+    <div class="grid-year reveal">
+      <article class="card year-card">
+        <span class="year-no">01</span>
+        <h3>红羊年 · 六十年一遇</h3>
+        <p>天干「丁」五行属火，其色赤红；地支「未」对应生肖羊，民间因此称 2027 为<em>火羊年</em>、<em>红羊年</em>。干支一轮回六十年，下一个丁未年要等到 <em>2087 年</em>。</p>
+      </article>
+      <article class="card year-card">
+        <span class="year-no">02</span>
+        <h3>无春年</h3>
+        <p>2027 年的立春在公历 <em>2 月 4 日</em>，而农历正月初一在 <em>2 月 6 日</em>。整个丁未羊年从正月初一到腊月廿九，都见不到立春节气，民间称之为<em>「无春年」</em>。</p>
+      </article>
+      <article class="card year-card">
+        <span class="year-no">03</span>
+        <h3>大年三十「失踪」</h3>
+        <p>2027 年的除夕是 <em>2 月 5 日（星期五）</em>，对应农历<em>腊月二十九</em>；春节是 2 月 6 日（星期六）。这一年的腊月只有二十九天，没有「大年三十」。</p>
+      </article>
+      <article class="card year-card">
+        <span class="year-no">04</span>
+        <h3>公历比农历长 11 天</h3>
+        <p>公历 2027 年是平年，全年 <em>365 天</em>；农历丁未年没有闰月，全年只有 <em>354 天</em>。一公历一农历，正好相差 11 天。</p>
+      </article>
+      <article class="card year-card">
+        <span class="year-no">05</span>
+        <h3>日历「撞脸」2021</h3>
+        <p>2027 年与 2021 年的元旦同为<em>星期五</em>，又同为平年，公历排布完全一致——旧台历上 2021 年的那页，可以直接拿来当年历用。</p>
+      </article>
+      <article class="card year-card">
+        <span class="year-no">06</span>
+        <h3>元旦 · 星期五</h3>
+        <p>2027 年 1 月 1 日是<em>星期五</em>。跨年夜的狂欢之后紧接着就是元旦小长假，睡到自然醒，是新年第一份礼物。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 习俗 ============ -->
+  <section class="section" id="customs">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">New Year Around the World</p>
+      <h2>世界跨年习俗</h2>
+      <p class="sec-desc">同样是辞旧迎新，各地的人却玩出了完全不同的花样：吃葡萄、摔盘子、揪耳朵、登山寻果……</p>
+    </div>
+    <div class="grid-customs reveal">
+      <article class="card custom-card">
+        <div class="custom-idx">01</div>
+        <div><h3>十二颗葡萄</h3><span class="place">西班牙</span><p>跨年钟声敲响十二下，每一下吃下一颗葡萄，十二颗葡萄对应十二个月份，寓意新的一年月月好运、大吉大利。</p></div>
+      </article>
+      <article class="card custom-card">
+        <div class="custom-idx">02</div>
+        <div><h3>摔盘子</h3><span class="place">丹麦</span><p>跨年夜，人们会站上桌子，把旧盘子摔在门口。据说碎片越多，来年越兴旺；摔碎的是过去，留下的是好运。</p></div>
+      </article>
+      <article class="card custom-card">
+        <div class="custom-idx">03</div>
+        <div><h3>揪耳朵与火把</h3><span class="place">巴西</span><p>元旦见面互相揪耳朵表示祝福；人们高举火把登山，寻找象征幸福的金桦果。新年还不吃鸡肉——因为鸡走路往后使劲，而人总要向前看。</p></div>
+      </article>
+      <article class="card custom-card">
+        <div class="custom-idx">04</div>
+        <div><h3>海港烟花</h3><span class="place">澳大利亚 · 悉尼</span><p>悉尼港的跨年烟花常年位居全球第一梯队：烟花从海港大桥钢架上喷射而出，与歌剧院的剪影、港湾的水面倒影同框，上下两层同时绽放。</p></div>
+      </article>
+      <article class="card custom-card">
+        <div class="custom-idx">05</div>
+        <div><h3>时报广场水晶球</h3><span class="place">美国 · 纽约</span><p>时报广场的跨年庆典自 1904 年起举办。每年 12 月 31 日深夜，水晶球沿广场上空缓缓落下，成为全球最具标志性的倒计时之一。</p></div>
+      </article>
+      <article class="card custom-card">
+        <div class="custom-idx">06</div>
+        <div><h3>最早的新年</h3><span class="place">基里巴斯 · 莱恩群岛</span><p>莱恩群岛使用 UTC+14 时区，比北京时间早 6 小时。当北京还是 12 月 31 日 18:00，那里已经跨入 2027 年的零点，是全球最先迎来新年的地方。</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 祝福语 ============ -->
+  <section class="section" id="blessings">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Blessings Generator</p>
+      <h2>跨年祝福语</h2>
+      <p class="sec-desc">挑一句合适的，发给合适的人。按对象分好了类，点一下就能换。</p>
+    </div>
+    <div class="card bless-card reveal">
+      <span class="bless-quote" aria-hidden="true">“</span>
+      <div class="chips" id="bless-chips"></div>
+      <p class="bless-text" id="bless-text">愿旧年的烦恼都清空，把新年的期待都装满。</p>
+      <p class="bless-meta" id="bless-meta">文艺 · 适合发朋友圈</p>
+      <div class="bless-actions">
+        <button class="btn primary" id="bless-next" type="button">换一句</button>
+        <button class="btn ghost" id="bless-copy" type="button">复制文案</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 仪式清单 ============ -->
+  <section class="section" id="ritual">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">New Year Ritual Checklist</p>
+      <h2>跨年仪式清单</h2>
+      <p class="sec-desc">跨年不只有零点那一刻。把这几件小事做完，才算好好跟 2026 告了别。</p>
+    </div>
+    <div class="ritual-wrap reveal">
+      <aside class="card ritual-side">
+        <h3>好好告别</h3>
+        <p>仪式感不是形式，是给自己一个明确的信号：旧的章节翻篇了，新的故事要开始了。每勾掉一项，进度就前进一点。</p>
+        <div class="ring">
+          <div class="ring-num" id="ritual-num">0<small> / 10</small></div>
+          <div class="ring-bar"><i id="ritual-bar"></i></div>
+        </div>
+      </aside>
+      <div class="ritual-list" id="ritual-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ 心愿墙 ============ -->
+  <section class="section" id="wishes">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">Wish Wall</p>
+      <h2>2027 心愿墙</h2>
+      <p class="sec-desc">写下一句想对 2027 说的话，贴在墙上。便签会保存在你的浏览器里，下次打开还在。</p>
+    </div>
+    <form class="wish-form reveal" id="wish-form" autocomplete="off">
+      <input id="wish-input" type="text" maxlength="60" placeholder="比如：2027，把想做的事真的做一件。" aria-label="写下你的心愿">
+      <button class="btn primary" type="submit">贴上墙</button>
+    </form>
+    <div class="wish-board reveal" id="wish-board"></div>
+    <p class="wish-count" id="wish-count"></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-line">2026 → <b>2027</b> · 愿你所愿皆成真</p>
+  <p class="footer-sub">倒计时与本地时间均在你的浏览器内实时计算 · 清单与心愿仅保存在本机</p>
+  <p class="footer-copy">©m 2026 中国车长 · MIT License 开源</p>
+  <a href="#top">回到顶部</a>
+</footer>
+
+<!-- 横屏倒计时 -->
+<div class="fs" id="fs" aria-hidden="true">
+  <div class="fs-bg" aria-hidden="true">2027</div>
+  <header class="fs-top">
+    <div class="fs-brand"><span class="brand-dot"></span>2026 → 2027 · 丁未羊年</div>
+    <div class="fs-actions">
+      <button class="fs-btn" id="fs-exit" type="button">退出横屏</button>
+    </div>
+  </header>
+  <div class="fs-main">
+    <h2 class="fs-title" id="fs-title">跨年倒计时</h2>
+    <p class="fs-sub" id="fs-sub">距离 2027 年 1 月 1 日 00:00:00 还有</p>
+    <div class="fs-count" id="fs-count">
+      <div class="unit">
+        <div class="flip" id="fs-d" data-val="00"><div class="half top static-top"><span>00</span></div><div class="half bottom static-bottom"><span>00</span></div><div class="half top flip-top"><span>00</span></div><div class="half bottom flip-bottom"><span>00</span></div></div>
+        <span class="label">天</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="flip" id="fs-h" data-val="00"><div class="half top static-top"><span>00</span></div><div class="half bottom static-bottom"><span>00</span></div><div class="half top flip-top"><span>00</span></div><div class="half bottom flip-bottom"><span>00</span></div></div>
+        <span class="label">时</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="flip" id="fs-m" data-val="00"><div class="half top static-top"><span>00</span></div><div class="half bottom static-bottom"><span>00</span></div><div class="half top flip-top"><span>00</span></div><div class="half bottom flip-bottom"><span>00</span></div></div>
+        <span class="label">分</span>
+      </div>
+      <span class="colon">:</span>
+      <div class="unit">
+        <div class="flip" id="fs-s" data-val="00"><div class="half top static-top"><span>00</span></div><div class="half bottom static-bottom"><span>00</span></div><div class="half top flip-top"><span>00</span></div><div class="half bottom flip-bottom"><span>00</span></div></div>
+        <span class="label">秒</span>
+      </div>
+    </div>
+    <div class="fs-progress">
+      <div class="fs-bar"><i id="fs-fill"></i></div>
+      <div class="fs-meta"><span id="fs-pct">0.00%</span><span id="fs-left">还剩 — 天</span></div>
+    </div>
+    <p class="fs-now" id="fs-now">—</p>
+  </div>
+  <footer class="fs-foot"><span>点击空白处放烟花</span></footer>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="放一场烟花" title="放一场烟花">✦</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   ©m 2026 中国车长 (China Train Captain) · MIT License 开源
+   Copyright ©m 2026 China Train Captain. Released under the MIT License.
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ================= 基础工具 ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(key, fallback){
+    try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+  },
+  set(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+};
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+/* ================= 帧率监测（默认按 120Hz 适配） ================= */
+const Perf = (function(){
+  const state = { hz: 120, fps: 120, low: false };
+  const listeners = [];
+  let last = 0;
+  let fpsFrames = 0, fpsStart = 0;
+
+  function notify(){
+    for(let i = 0; i < listeners.length; i++){
+      try{ listeners[i](state); }catch(e){}
+    }
+  }
+
+  function tick(ts){
+    if(!last){ last = ts; fpsStart = ts; requestAnimationFrame(tick); return; }
+    last = ts;
+    fpsFrames++;
+
+    // 每 500ms 统计一次实时渲染帧率
+    if(ts - fpsStart >= 500){
+      const elapsed = ts - fpsStart;
+      const fps = Math.round(fpsFrames * 1000 / elapsed);
+      fpsFrames = 0; fpsStart = ts;
+      // 标签页切回时 elapsed 会很大，忽略这一轮，避免误判低帧率
+      if(elapsed < 2000 && fps > 0 && fps < 1000) state.fps = fps;
+      const low = state.fps < 42;
+      if(low !== state.low){ state.low = low; notify(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  return {
+    state,
+    onChange(fn){ listeners.push(fn); },
+    // 按 120Hz 设定粒子预算：每帧绘制次数是 60Hz 的两倍，适当收敛；掉帧时进一步降载
+    maxSparks(){
+      return state.low ? 460 : 820;
+    }
+  };
+})();
+
+function updateHud(){
+  const badge = $('#hz-badge');
+  if(!badge) return;
+  const s = Perf.state;
+  $('#hz-text').textContent = '120Hz · ' + s.fps + 'fps';
+  badge.classList.toggle('low', s.low);
+  badge.title = '按 120Hz 适配 · 实时渲染 ' + s.fps + 'fps' + (s.low ? '；已自动降低特效负载' : '；动画按真实帧间隔自适应');
+}
+
+/* ================= 目标时间 ================= */
+let TARGET = new Date(2027, 0, 1, 0, 0, 0);
+const YEAR_START = new Date(2026, 0, 1, 0, 0, 0);
+const YEAR_END = new Date(2027, 0, 1, 0, 0, 0);
+const SPRING_FESTIVAL = new Date(2027, 1, 6, 0, 0, 0);
+try{
+  const q = new URLSearchParams(location.search);
+  if(q.get('target')){ const t = new Date(q.get('target')); if(!isNaN(t.getTime())) TARGET = t; }
+  if(q.get('in')){ const sec = Math.max(1, parseFloat(q.get('in')) || 1); TARGET = new Date(Date.now() + sec * 1000); }
+}catch(e){}
+
+/* ================= 星空 ================= */
+(function stars(){
+  const cvs = $('#stars');
+  const ctx = cvs.getContext('2d');
+  let W = 0, H = 0, dpr = 1, list = [], timer = null;
+  function build(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(220, Math.floor(W * H / 7200));
+    list = [];
+    for(let i = 0; i < count; i++){
+      list.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.92,
+        r: Math.random() * 1.25 + 0.25,
+        a: Math.random() * 0.65 + 0.15,
+        p: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.9 + 0.35,
+        c: Math.random() < 0.14 ? '246,199,107' : (Math.random() < 0.16 ? '116,224,255' : '255,255,255')
+      });
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    for(let i = 0; i < list.length; i++){
+      const s = list[i];
+      const alpha = reduceMotion ? s.a : s.a * (0.55 + 0.45 * Math.sin(t * 0.001 * s.s + s.p));
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + s.c + ',' + alpha.toFixed(3) + ')';
+      ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+      ctx.fill();
+      if(s.r > 1.1){
+        ctx.fillStyle = 'rgba(' + s.c + ',' + (alpha * 0.12).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 4.2, 0, 6.2832); ctx.fill();
+      }
+    }
+  }
+  build();
+  draw(0);
+  if(!reduceMotion){
+    timer = setInterval(() => { if(Perf.state.low) return; draw(performance.now()); }, 130);
+  }
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { build(); draw(performance.now()); }, 160);
+  });
+})();
+
+/* ================= 烟花 ================= */
+const Fireworks = (function(){
+  const cvs = $('#fireworks');
+  const ctx = cvs.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  let rockets = [], sparks = [];
+  let running = false, rafId = 0, last = 0;
+  const HUES = [345, 38, 190, 275, 160, 18, 210];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function start(){
+    if(running) return;
+    running = true;
+    last = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+  function stop(){
+    running = false;
+    cancelAnimationFrame(rafId);
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  function explode(x, y, hue){
+    const ring = Math.random() < 0.3;
+    const n = 56 + Math.floor(Math.random() * 42);
+    for(let i = 0; i < n; i++){
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.25;
+      const sp = ring ? 3.2 + Math.random() * 0.7 : Math.pow(Math.random(), 0.55) * 5.4 + 0.5;
+      sparks.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 0,
+        max: 52 + Math.random() * 58,
+        hue: hue + (Math.random() * 34 - 17),
+        sat: 95 + Math.random() * 5,
+        light: 58 + Math.random() * 22,
+        size: 1.1 + Math.random() * 1.5
+      });
+    }
+    sparks.push({ x, y, vx: 0, vy: 0, life: 0, max: 12, hue, sat: 40, light: 96, size: 24, flash: true });
+    const cap = Perf.maxSparks();
+    if(sparks.length > cap) sparks.splice(0, sparks.length - cap);
+  }
+
+  function launch(x){
+    if(sparks.length > Perf.maxSparks() * 0.9) return;
+    const sx = typeof x === 'number' ? x : W * (0.12 + Math.random() * 0.76);
+    const ty = H * (0.12 + Math.random() * 0.3);
+    const frames = 52 + Math.random() * 28;
+    rockets.push({
+      x: sx, y: H + 8,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: -(H + 8 - ty) / frames,
+      ty,
+      hue: HUES[Math.floor(Math.random() * HUES.length)]
+    });
+    start();
+  }
+
+  function loop(ts){
+    if(!running) return;
+    const dt = Math.min(ts - last, 44); last = ts;
+    const f = dt / 16.667;
+
+    // 拖尾擦除
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(0,0,0,' + (1 - Math.pow(0.82, f)).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    // 火箭
+    for(let i = rockets.length - 1; i >= 0; i--){
+      const r = rockets[i];
+      r.vy += 0.075 * f;
+      r.x += r.vx * f;
+      r.y += r.vy * f;
+      // 尾迹
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = 'hsl(' + r.hue + ' 100% 72%)';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 1.9, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath(); ctx.arc(r.x - r.vx * 1.5, r.y - r.vy * 1.5, 1.3, 0, 6.2832); ctx.fill();
+      if(r.vy >= -0.9 || r.y <= r.ty){
+        explode(r.x, r.y, r.hue);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // 火花
+    for(let i = sparks.length - 1; i >= 0; i--){
+      const s = sparks[i];
+      s.life += f;
+      if(s.life >= s.max){ sparks.splice(i, 1); continue; }
+      if(s.flash){
+        const k = 1 - s.life / s.max;
+        ctx.globalAlpha = Math.max(0, k * 0.55);
+        ctx.fillStyle = 'hsl(' + s.hue + ' 80% 92%)';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.size * (0.4 + k * 0.9), 0, 6.2832); ctx.fill();
+        continue;
+      }
+      const drag = Math.pow(0.982, f);
+      s.vx *= drag;
+      s.vy = s.vy * drag + 0.038 * f;
+      s.x += s.vx * f;
+      s.y += s.vy * f;
+      const k = 1 - s.life / s.max;
+      ctx.globalAlpha = Math.max(0, Math.min(1, k * k * 1.15));
+      ctx.fillStyle = 'hsl(' + s.hue.toFixed(0) + ' ' + s.sat.toFixed(0) + '% ' + s.light.toFixed(0) + '%)';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.size * (0.5 + k * 0.7), 0, 6.2832); ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    if(rockets.length === 0 && sparks.length === 0){
+      stop();
+      return;
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function volley(count){
+    count = count || 3;
+    for(let i = 0; i < count; i++){
+      setTimeout(() => launch(), i * 170 + Math.random() * 90);
+    }
+  }
+
+  return { launch, explode, volley, burstAt(x, y){
+    explode(x, y, HUES[Math.floor(Math.random() * HUES.length)]);
+    start();
+  }};
+})();
+
+/* ================= 倒计时（翻页钟） ================= */
+const flipSets = [];
+function registerClock(els){
+  flipSets.push({ els, prev: { d: '', h: '', m: '', s: '' } });
+}
+registerClock({ d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s') });
+registerClock({ d: $('#fs-d'), h: $('#fs-h'), m: $('#fs-m'), s: $('#fs-s') });
+let celebrated = false;
+let targetReached = false;
+
+function flipTo(el, val){
+  const old = el.dataset.val;
+  if(old === val) return;
+  if(el._t1){ clearTimeout(el._t1); el._t1 = null; }
+  if(el._t2){ clearTimeout(el._t2); el._t2 = null; }
+  el.classList.remove('flipping');
+  const st = el.querySelector('.static-top span');
+  const sb = el.querySelector('.static-bottom span');
+  const ft = el.querySelector('.flip-top span');
+  const fb = el.querySelector('.flip-bottom span');
+  // 结算上一次尚未完成的翻页
+  st.textContent = old;
+  sb.textContent = old;
+  el.dataset.val = val;
+  if(reduceMotion){
+    st.textContent = val;
+    sb.textContent = val;
+    return;
+  }
+  // 前半段：旧值上半翻落，底下仍垫着旧值，避免新旧数字叠出重影；
+  // 后半段：新值下半翻起，盖住旧值下半。翻页层均为不透明底色。
+  ft.textContent = old;
+  fb.textContent = val;
+  st.textContent = old;
+  void el.offsetWidth;
+  el.classList.add('flipping');
+  el._t1 = setTimeout(() => {
+    st.textContent = val;
+    el._t1 = null;
+  }, 270);
+  el._t2 = setTimeout(() => {
+    st.textContent = val;
+    sb.textContent = val;
+    el.classList.remove('flipping');
+    el._t2 = null;
+  }, 560);
+}
+
+function setDigits(key, val){
+  for(let i = 0; i < flipSets.length; i++){
+    const c = flipSets[i];
+    if(c.prev[key] === val) continue;
+    c.prev[key] = val;
+    flipTo(c.els[key], val);
+  }
+}
+
+function celebrate(){
+  if(celebrated) return;
+  celebrated = true;
+  targetReached = true;
+  const hero = $('.hero');
+  hero.classList.add('celebrate');
+  $('#hero-title').textContent = '2027 新年快乐';
+  $('#hero-sub').innerHTML = '新年的钟声已经敲响 · 愿你所愿皆成真';
+  ['d','h','m','s'].forEach(k => setDigits(k, '00'));
+  $('#yp-pct').textContent = '100.00%';
+  $('#yp-fill').style.width = '100%';
+  $('#yp-left').textContent = '2027 已到来';
+  const fsTitle = $('#fs-title'), fsSub = $('#fs-sub');
+  if(fsTitle) fsTitle.textContent = '2027 新年快乐';
+  if(fsSub) fsSub.textContent = '新年的钟声已经敲响 · 愿你所愿皆成真';
+  if($('#fs-pct')){
+    $('#fs-pct').textContent = '100.00%';
+    $('#fs-fill').style.width = '100%';
+    $('#fs-left').textContent = '2027 已到来';
+  }
+  if(reduceMotion) return;
+  let n = 0;
+  const iv = setInterval(() => {
+    Fireworks.volley(2);
+    if(++n > 14) clearInterval(iv);
+  }, 520);
+}
+
+function updateClock(){
+  const now = new Date();
+  const remain = TARGET.getTime() - now.getTime();
+
+  if(remain <= 0){
+    if(!targetReached){ celebrate(); }
+    // 跨年后仍显示实时时间
+  } else {
+    const total = Math.floor(remain / 1000);
+    const d = Math.floor(total / 86400);
+    const h = Math.floor(total % 86400 / 3600);
+    const m = Math.floor(total % 3600 / 60);
+    const s = total % 60;
+    setDigits('d', pad(d));
+    setDigits('h', pad(h));
+    setDigits('m', pad(m));
+    setDigits('s', pad(s));
+  }
+
+  // 当前时间行
+  const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][now.getDay()];
+  $('#nowline').textContent = '现在 · ' + now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 ' + week + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+
+  // 年度进度
+  const totalYear = YEAR_END.getTime() - YEAR_START.getTime();
+  const elapsed = Math.min(Math.max(now.getTime() - YEAR_START.getTime(), 0), totalYear);
+  const pct = elapsed / totalYear * 100;
+  if(now.getTime() < YEAR_END.getTime() && !targetReached){
+    $('#yp-pct').textContent = pct.toFixed(2) + '%';
+    $('#yp-fill').style.width = pct.toFixed(2) + '%';
+    const leftDays = Math.ceil((YEAR_END.getTime() - now.getTime()) / 86400000);
+    $('#yp-left').textContent = '还剩 ' + leftDays + ' 天';
+  }
+
+  // 统计
+  const passed = Math.floor((now.getTime() - YEAR_START.getTime()) / 86400000);
+  $('#st-passed').innerHTML = Math.max(0, passed) + '<small>天</small>';
+  $('#st-left').innerHTML = Math.max(0, Math.ceil(remain / 86400000)) + '<small>天</small>';
+  const cny = Math.ceil((SPRING_FESTIVAL.getTime() - now.getTime()) / 86400000);
+  $('#st-cny').innerHTML = (cny > 0 ? cny : 0) + '<small>天</small>';
+
+  // 横屏模式同步
+  const fsNow = $('#fs-now');
+  if(fsNow){
+    fsNow.textContent = '现在 · ' + now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 ' + week + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    if(now.getTime() < YEAR_END.getTime() && !targetReached){
+      $('#fs-pct').textContent = pct.toFixed(2) + '%';
+      $('#fs-fill').style.width = pct.toFixed(2) + '%';
+      $('#fs-left').textContent = '2026 还剩 ' + Math.ceil((YEAR_END.getTime() - now.getTime()) / 86400000) + ' 天';
+    }
+  }
+}
+
+/* ================= 全国跨年（701 座城市 + 定位） ================= */
+const CN_DATA = [["北京",[["北京",39.9,116.41,1]],[]],["天津",[["天津",39.13,117.19,1]],[]],["河北",[["石家庄",38.05,114.5,1],["唐山",39.64,118.18],["秦皇岛",39.94,119.59],["邯郸",36.61,114.49],["邢台",37.07,114.51],["保定",38.87,115.48],["张家口",40.81,114.88],["承德",40.98,117.94],["沧州",38.31,116.86],["廊坊",39.52,116.7],["衡水",37.74,115.67]],[["涿州",39.49,115.97,"保定"],["定州",38.52,114.99,"保定"],["安国",38.42,115.33,"保定"],["高碑店",39.33,115.88,"保定"],["平泉",41.01,118.69,"承德"],["武安",36.7,114.19,"邯郸"],["辛集",37.93,115.22,"石家庄"],["晋州",38.03,115.04,"石家庄"],["新乐",38.34,114.69,"石家庄"],["南宫",37.36,115.4,"邢台"],["沙河",36.86,114.5,"邢台"],["遵化",40.19,117.97,"唐山"],["迁安",40.01,118.7,"唐山"],["滦州",39.74,118.7,"唐山"],["霸州",39.12,116.39,"廊坊"],["三河",39.98,117.08,"廊坊"],["泊头",38.07,116.57,"沧州"],["任丘",38.71,116.11,"沧州"],["黄骅",38.37,117.34,"沧州"],["河间",38.44,116.09,"沧州"],["深州",38,115.55,"衡水"]]],["山西",[["太原",37.86,112.55,1],["大同",40.09,113.3],["阳泉",37.86,113.58],["长治",36.19,113.11],["晋城",35.5,112.85],["朔州",39.33,112.43],["晋中",37.7,112.74],["运城",35.02,111],["忻州",38.42,112.73],["临汾",36.08,111.52],["吕梁",37.52,111.13]],[["古交",37.91,112.17,"太原"],["怀仁",39.82,113.1,"朔州"],["高平",35.79,112.93,"晋城"],["介休",37.03,111.91,"晋中"],["原平",38.73,112.71,"忻州"],["侯马",35.62,111.37,"临汾"],["霍州",36.57,111.72,"临汾"],["永济",34.87,110.45,"运城"],["河津",35.6,110.71,"运城"],["孝义",37.14,111.78,"吕梁"],["汾阳",37.27,111.79,"吕梁"]]],["内蒙古",[["呼和浩特",40.82,111.67,1],["包头",40.66,109.84],["乌海",39.67,106.83],["赤峰",42.28,118.96],["通辽",43.62,122.26],["鄂尔多斯",39.82,109.99],["呼伦贝尔",49.22,119.76],["巴彦淖尔",40.76,107.42],["乌兰察布",41.03,113.11]],[["乌兰浩特",46.08,122.07,"兴安"],["阿尔山",47.18,119.94,"兴安"],["二连浩特",43.65,111.98,"锡林郭勒"],["锡林浩特",43.94,116.09,"锡林郭勒"],["霍林郭勒",45.53,119.66,"通辽"],["满洲里",49.59,117.46,"呼伦贝尔"],["牙克石",49.29,120.73,"呼伦贝尔"],["扎兰屯",48.01,122.74,"呼伦贝尔"],["额尔古纳",50.24,120.18,"呼伦贝尔"],["根河",50.78,121.53,"呼伦贝尔"],["丰镇",40.44,113.16,"乌兰察布"]]],["辽宁",[["沈阳",41.8,123.43,1],["大连",38.91,121.62],["鞍山",41.11,123],["抚顺",41.88,123.92],["本溪",41.3,123.77],["丹东",40.12,124.38],["锦州",41.12,121.14],["营口",40.67,122.24],["阜新",42.01,121.65],["辽阳",41.27,123.18],["盘锦",41.12,122.07],["铁岭",42.29,123.84],["朝阳",41.58,120.45],["葫芦岛",40.76,120.86]],[["瓦房店",39.63,122,"大连"],["庄河",39.7,122.97,"大连"],["新民",42,122.83,"沈阳"],["海城",40.85,122.75,"鞍山"],["凌海",41.17,121.36,"锦州"],["北镇",41.6,121.8,"锦州"],["东港",39.88,124.15,"丹东"],["凤城",40.46,124.07,"丹东"],["盖州",40.41,122.36,"营口"],["大石桥",40.63,122.51,"营口"],["灯塔",41.43,123.33,"辽阳"],["调兵山",42.45,123.55,"铁岭"],["开原",42.54,124.05,"铁岭"],["北票",41.8,120.77,"朝阳"],["凌源",41.24,119.4,"朝阳"],["兴城",40.62,120.73,"葫芦岛"]]],["吉林",[["长春",43.89,125.32,1],["吉林",43.84,126.55],["四平",43.17,124.37],["辽源",42.9,125.15],["通化",41.72,125.94],["白山",41.94,126.43],["松原",45.12,124.82],["白城",45.62,122.84]],[["双辽",43.52,123.51,"四平"],["蛟河",43.72,127.34,"吉林"],["桦甸",42.97,126.75,"吉林"],["舒兰",44.41,126.95,"吉林"],["磐石",42.94,126.06,"吉林"],["延吉",42.91,129.52,"延边"],["图们",42.97,129.85,"延边"],["敦化",43.37,128.23,"延边"],["珲春",42.87,130.37,"延边"],["龙井",42.77,129.43,"延边"],["和龙",42.55,129.01,"延边"],["扶余",44.99,126.04,"松原"],["榆树",44.83,126.55,"长春"],["德惠",44.53,125.7,"长春"],["公主岭",43.51,124.82,"长春"],["临江",41.81,126.92,"白山"],["洮南",45.34,122.78,"白城"],["大安",45.51,124.29,"白城"],["梅河口",42.53,125.69,"通化"],["集安",41.13,126.19,"通化"]]],["黑龙江",[["哈尔滨",45.76,126.64,1],["齐齐哈尔",47.34,123.96],["鸡西",45.3,130.98],["鹤岗",47.33,130.28],["双鸭山",46.64,131.16],["大庆",46.59,125.11],["伊春",47.72,128.9],["佳木斯",46.81,130.36],["七台河",45.77,131.02],["牡丹江",44.58,129.62],["黑河",50.25,127.5],["绥化",46.64,126.99]],[["虎林",45.77,132.97,"鸡西"],["密山",45.55,131.87,"鸡西"],["铁力",46.99,128.03,"伊春"],["讷河",48.48,124.88,"齐齐哈尔"],["漠河",52.97,122.54,"大兴安岭"],["尚志",45.21,127.97,"哈尔滨"],["五常",44.92,127.16,"哈尔滨"],["北安",48.25,126.51,"黑河"],["五大连池",48.51,126.2,"黑河"],["嫩江",49.18,125.23,"黑河"],["同江",47.65,132.51,"佳木斯"],["富锦",47.25,132.04,"佳木斯"],["抚远",48.36,134.29,"佳木斯"],["安达",46.41,125.33,"绥化"],["肇东",46.07,125.99,"绥化"],["海伦",47.46,126.97,"绥化"],["绥芬河",44.4,131.16,"牡丹江"],["海林",44.57,129.39,"牡丹江"],["宁安",44.35,129.47,"牡丹江"],["穆棱",44.92,130.53,"牡丹江"],["东宁",44.06,131.13,"牡丹江"]]],["上海",[["上海",31.23,121.47,1]],[]],["江苏",[["南京",32.04,118.77,1],["无锡",31.57,120.3],["徐州",34.26,117.18],["常州",31.77,119.95],["苏州",31.3,120.62],["南通",32.02,120.86],["连云港",34.6,119.18],["淮安",33.6,119.02],["盐城",33.38,120.14],["扬州",32.39,119.42],["镇江",32.2,119.45],["泰州",32.48,119.92],["宿迁",33.96,118.28]],[["江阴",31.91,120.28,"无锡"],["宜兴",31.36,119.82,"无锡"],["溧阳",31.43,119.49,"常州"],["启东",31.81,121.66,"南通"],["如皋",32.39,120.57,"南通"],["海安",32.54,120.47,"南通"],["常熟",31.66,120.75,"苏州"],["张家港",31.87,120.54,"苏州"],["昆山",31.38,120.96,"苏州"],["太仓",31.45,121.11,"苏州"],["东台",32.85,120.31,"盐城"],["仪征",32.27,119.18,"扬州"],["高邮",32.79,119.44,"扬州"],["新沂",34.37,118.35,"徐州"],["邳州",34.31,117.96,"徐州"],["兴化",32.94,119.84,"泰州"],["靖江",32.02,120.27,"泰州"],["泰兴",32.17,120.02,"泰州"],["丹阳",31.99,119.58,"镇江"],["扬中",32.24,119.83,"镇江"],["句容",31.95,119.17,"镇江"]]],["浙江",[["杭州",30.29,120.15,1],["宁波",29.87,121.55],["温州",28,120.67],["嘉兴",30.76,120.75],["湖州",30.87,120.1],["绍兴",30,120.58],["金华",29.09,119.65],["衢州",28.94,118.87],["舟山",30.02,122.11],["台州",28.66,121.43],["丽水",28.45,119.92]],[["建德",29.47,119.28,"杭州"],["余姚",30.05,121.16,"宁波"],["慈溪",30.18,121.25,"宁波"],["海宁",30.53,120.69,"嘉兴"],["平湖",30.7,121.01,"嘉兴"],["桐乡",30.63,120.55,"嘉兴"],["诸暨",29.71,120.24,"绍兴"],["嵊州",29.59,120.83,"绍兴"],["兰溪",29.21,119.46,"金华"],["义乌",29.31,120.07,"金华"],["东阳",29.26,120.23,"金华"],["永康",28.9,120.04,"金华"],["江山",28.73,118.63,"衢州"],["瑞安",27.78,120.65,"温州"],["乐清",28.12,120.97,"温州"],["龙港",27.58,120.55,"温州"],["温岭",28.37,121.37,"台州"],["临海",28.85,121.13,"台州"],["玉环",28.13,121.23,"台州"],["龙泉",28.07,119.13,"丽水"]]],["安徽",[["合肥",31.86,117.28,1],["芜湖",31.33,118.38],["蚌埠",32.94,117.36],["淮南",32.65,117.02],["马鞍山",31.69,118.51],["淮北",33.97,116.79],["铜陵",30.93,117.82],["安庆",30.51,117.04],["黄山",29.71,118.32],["滁州",32.3,118.32],["阜阳",32.9,115.82],["宿州",33.63,116.98],["六安",31.75,116.51],["亳州",33.87,115.78],["池州",30.66,117.49],["宣城",30.95,118.76]],[["巢湖",31.6,117.87,"合肥"],["无为",31.3,117.91,"芜湖"],["桐城",31.05,116.96,"安庆"],["潜山",30.64,116.57,"安庆"],["天长",32.68,119.01,"滁州"],["明光",32.78,118,"滁州"],["界首",33.26,115.36,"阜阳"],["宁国",30.63,118.98,"宣城"],["广德",30.89,119.42,"宣城"]]],["福建",[["福州",26.08,119.31,1],["厦门",24.49,118.11],["莆田",25.43,119.01],["三明",26.27,117.64],["泉州",24.91,118.59],["漳州",24.51,117.66],["南平",26.64,118.18],["龙岩",25.09,117.03],["宁德",26.66,119.53]],[["福清",25.72,119.38,"福州"],["石狮",24.73,118.63,"泉州"],["晋江",24.81,118.58,"泉州"],["南安",24.96,118.39,"泉州"],["邵武",27.34,117.49,"南平"],["武夷山",27.75,118.03,"南平"],["建瓯",27.04,118.32,"南平"],["永安",25.97,117.36,"三明"],["福安",27.08,119.65,"宁德"],["福鼎",27.32,120.22,"宁德"],["漳平",25.29,117.42,"龙岩"]]],["江西",[["南昌",28.68,115.89,1],["景德镇",29.29,117.21],["萍乡",27.62,113.85],["九江",29.71,115.99],["新余",27.81,114.93],["鹰潭",28.24,117.03],["赣州",25.85,114.94],["吉安",27.11,114.99],["宜春",27.8,114.39],["抚州",27.98,116.36],["上饶",28.44,117.97]],[["乐平",28.97,117.13,"景德镇"],["贵溪",28.28,117.21,"鹰潭"],["井冈山",26.75,114.28,"吉安"],["瑞金",25.88,116.03,"赣州"],["龙南",24.9,114.79,"赣州"],["瑞昌",29.68,115.67,"九江"],["共青城",29.25,115.81,"九江"],["庐山",29.46,116.04,"九江"],["丰城",28.19,115.79,"宜春"],["樟树",28.06,115.54,"宜春"],["高安",28.42,115.38,"宜春"],["德兴",28.95,117.58,"上饶"]]],["山东",[["济南",36.68,117,1],["青岛",36.08,120.36],["淄博",36.81,118.05],["枣庄",34.86,117.56],["东营",37.43,118.66],["烟台",37.54,121.39],["潍坊",36.71,119.11],["济宁",35.42,116.59],["泰安",36.19,117.13],["威海",37.51,122.12],["日照",35.43,119.46],["临沂",35.07,118.33],["德州",37.45,116.31],["聊城",36.46,115.98],["滨州",37.38,118.02],["菏泽",35.25,115.47]],[["胶州",36.29,120.01,"青岛"],["平度",36.79,119.96,"青岛"],["莱西",36.87,120.53,"青岛"],["滕州",35.09,117.16,"枣庄"],["曲阜",35.59,116.99,"济宁"],["邹城",35.41,116.97,"济宁"],["青州",36.7,118.48,"潍坊"],["诸城",36,119.4,"潍坊"],["寿光",36.87,118.74,"潍坊"],["安丘",36.43,119.21,"潍坊"],["高密",36.38,119.76,"潍坊"],["昌邑",36.85,119.39,"潍坊"],["龙口",37.65,120.53,"烟台"],["莱阳",36.98,120.71,"烟台"],["莱州",37.18,119.94,"烟台"],["招远",37.36,120.4,"烟台"],["栖霞",37.31,120.83,"烟台"],["海阳",36.78,121.17,"烟台"],["新泰",35.91,117.77,"泰安"],["肥城",36.19,116.76,"泰安"],["乐陵",37.73,117.22,"德州"],["禹城",36.93,116.64,"德州"],["荣成",37.16,122.42,"威海"],["乳山",36.92,121.54,"威海"],["临清",36.84,115.71,"聊城"],["邹平",36.88,117.74,"滨州"]]],["河南",[["郑州",34.76,113.67,1],["开封",34.8,114.34],["洛阳",34.66,112.43],["平顶山",33.74,113.31],["安阳",36.1,114.35],["鹤壁",35.75,114.3],["新乡",35.3,113.88],["焦作",35.24,113.24],["濮阳",35.77,115.04],["许昌",34.02,113.83],["漯河",33.58,114.03],["三门峡",34.78,111.19],["南阳",33,112.54],["商丘",34.44,115.65],["信阳",32.12,114.08],["周口",33.62,114.65],["驻马店",32.98,114.02]],[["济源",35.09,112.59,""],["巩义",34.75,112.98,"郑州"],["荥阳",34.79,113.39,"郑州"],["新密",34.54,113.38,"郑州"],["新郑",34.39,113.74,"郑州"],["登封",34.46,113.04,"郑州"],["卫辉",35.4,114.07,"新乡"],["辉县",35.46,113.8,"新乡"],["长垣",35.2,114.67,"新乡"],["林州",36.06,113.82,"安阳"],["舞钢",33.3,113.53,"平顶山"],["汝州",34.17,112.85,"平顶山"],["沁阳",35.09,112.93,"焦作"],["孟州",34.91,112.79,"焦作"],["义马",34.75,111.87,"三门峡"],["灵宝",34.52,110.89,"三门峡"],["禹州",34.15,113.47,"许昌"],["长葛",34.22,113.77,"许昌"],["永城",33.93,116.45,"商丘"],["邓州",32.68,112.09,"南阳"],["项城",33.44,114.9,"周口"]]],["湖北",[["武汉",30.58,114.3,1],["黄石",30.22,115.08],["十堰",32.65,110.79],["宜昌",30.7,111.29],["襄阳",32.04,112.14],["鄂州",30.4,114.89],["荆门",31.04,112.2],["孝感",30.93,113.93],["荆州",30.33,112.24],["黄冈",30.45,114.88],["咸宁",29.83,114.33],["随州",31.72,113.37]],[["仙桃",30.36,113.45,""],["潜江",30.42,112.9,""],["天门",30.65,113.17,""],["大冶",30.1,114.97,"黄石"],["宜都",30.39,111.45,"宜昌"],["当阳",30.82,111.79,"宜昌"],["枝江",30.43,111.75,"宜昌"],["丹江口",32.54,111.51,"十堰"],["老河口",32.39,111.68,"襄阳"],["枣阳",32.12,112.77,"襄阳"],["宜城",31.71,112.26,"襄阳"],["恩施",30.28,109.49,"恩施"],["利川",30.29,108.94,"恩施"],["监利",29.82,112.9,"荆州"],["石首",29.72,112.41,"荆州"],["洪湖",29.81,113.47,"荆州"],["松滋",30.18,111.78,"荆州"],["钟祥",31.17,112.59,"荆门"],["京山",31.02,113.11,"荆门"],["麻城",31.18,115.03,"黄冈"],["武穴",29.85,115.56,"黄冈"],["应城",30.94,113.57,"孝感"],["安陆",31.26,113.69,"孝感"],["汉川",30.65,113.84,"孝感"],["赤壁",29.72,113.88,"咸宁"],["广水",31.62,113.83,"随州"]]],["湖南",[["长沙",28.19,112.98,1],["株洲",27.84,113.15],["湘潭",27.83,112.94],["衡阳",26.9,112.61],["邵阳",27.24,111.47],["岳阳",29.37,113.13],["常德",29.04,111.69],["张家界",29.13,110.48],["益阳",28.57,112.36],["郴州",25.79,113.03],["永州",26.43,111.61],["怀化",27.55,109.98],["娄底",27.73,112.01]],[["浏阳",28.14,113.63,"长沙"],["宁乡",28.25,112.55,"长沙"],["湘乡",27.73,112.53,"湘潭"],["韶山",27.92,112.53,"湘潭"],["耒阳",26.41,112.85,"衡阳"],["常宁",26.41,112.4,"衡阳"],["津市",29.63,111.88,"常德"],["醴陵",27.66,113.51,"株洲"],["武冈",26.73,110.64,"邵阳"],["邵东",27.26,111.74,"邵阳"],["吉首",28.31,109.74,"湘西"],["汨罗",28.8,113.08,"岳阳"],["临湘",29.47,113.45,"岳阳"],["沅江",28.84,112.36,"益阳"],["祁阳",26.59,111.86,"永州"],["洪江",27.2,109.83,"怀化"],["冷水江",27.69,111.43,"娄底"],["涟源",27.69,111.67,"娄底"],["资兴",25.97,113.24,"郴州"]]],["广东",[["广州",23.13,113.28,1],["韶关",24.8,113.59],["深圳",22.55,114.09],["珠海",22.22,113.55],["汕头",23.37,116.71],["佛山",23.03,113.12],["江门",22.59,113.09],["湛江",21.27,110.36],["茂名",21.66,110.92],["肇庆",23.05,112.47],["惠州",23.08,114.41],["梅州",24.3,116.12],["汕尾",22.77,115.36],["河源",23.75,114.7],["阳江",21.86,111.98],["清远",23.69,113.05],["东莞",23.05,113.75],["中山",22.52,113.38],["潮州",23.66,116.63],["揭阳",23.54,116.36],["云浮",22.93,112.04]],[["乐昌",25.13,113.35,"韶关"],["南雄",25.12,114.31,"韶关"],["台山",22.25,112.79,"江门"],["开平",22.37,112.69,"江门"],["鹤山",22.77,112.96,"江门"],["恩平",22.18,112.31,"江门"],["廉江",21.61,110.28,"湛江"],["雷州",20.91,110.09,"湛江"],["吴川",21.43,110.78,"湛江"],["高州",21.92,110.85,"茂名"],["化州",21.65,110.64,"茂名"],["信宜",22.35,110.94,"茂名"],["陆丰",22.95,115.64,"汕尾"],["四会",23.34,112.7,"肇庆"],["兴宁",24.14,115.73,"梅州"],["阳春",22.17,111.79,"阳江"],["英德",24.19,113.41,"清远"],["连州",24.78,112.38,"清远"],["普宁",23.3,116.17,"揭阳"],["罗定",22.77,111.58,"云浮"]]],["广西",[["南宁",22.82,108.32,1],["柳州",24.31,109.41],["桂林",25.27,110.3],["梧州",23.47,111.3],["北海",21.47,109.12],["防城港",21.61,108.35],["钦州",21.97,108.62],["贵港",23.09,109.6],["玉林",22.63,110.15],["百色",23.9,106.62],["贺州",24.41,111.55],["河池",24.7,108.06],["来宾",23.73,109.23],["崇左",22.4,107.35]],[["横州",22.69,109.27,"南宁"],["荔浦",24.5,110.4,"桂林"],["北流",22.7,110.35,"玉林"],["东兴",21.54,107.97,"防城港"],["桂平",23.38,110.07,"贵港"],["岑溪",22.92,111,"梧州"],["靖西",23.13,106.42,"百色"],["平果",23.32,107.58,"百色"],["凭祥",22.11,106.76,"崇左"],["合山",23.81,108.89,"来宾"]]],["海南",[["海口",20.03,110.33,1],["三亚",18.25,109.51],["三沙",16.83,112.35],["儋州",19.52,109.58]],[["五指山",18.78,109.52,""],["琼海",19.25,110.47,""],["文昌",19.61,110.75,""],["万宁",18.8,110.39,""],["东方",19.1,108.65,""]]],["重庆",[["重庆",29.53,106.5,1]],[]],["四川",[["成都",30.66,104.07,1],["自贡",29.35,104.77],["攀枝花",26.58,101.72],["泸州",28.89,105.44],["德阳",31.13,104.4],["绵阳",31.46,104.74],["广元",32.43,105.83],["遂宁",30.51,105.57],["内江",29.59,105.07],["乐山",29.58,103.76],["南充",30.8,106.08],["眉山",30.05,103.83],["宜宾",28.76,104.63],["广安",30.46,106.63],["达州",31.21,107.5],["雅安",29.99,103],["巴中",31.86,106.75],["资阳",30.12,104.64]],[["广汉",30.98,104.28,"德阳"],["什邡",31.13,104.17,"德阳"],["绵竹",31.34,104.2,"德阳"],["射洪",30.87,105.38,"遂宁"],["江油",31.78,104.74,"绵阳"],["隆昌",29.34,105.29,"内江"],["峨眉山",29.6,103.49,"乐山"],["都江堰",30.99,103.63,"成都"],["彭州",30.99,103.94,"成都"],["邛崃",30.41,103.46,"成都"],["崇州",30.63,103.67,"成都"],["简阳",30.39,104.55,"成都"],["马尔康",31.9,102.22,"阿坝"],["康定",30.05,101.96,"甘孜"],["西昌",27.89,102.26,"凉山"],["会理",26.66,102.25,"凉山"],["阆中",31.58,105.98,"南充"],["华蓥",30.38,106.78,"广安"],["万源",32.07,108.04,"达州"]]],["贵州",[["贵阳",26.58,106.71,1],["六盘水",26.58,104.85],["遵义",27.71,106.94],["安顺",26.25,105.93],["毕节",27.3,105.29],["铜仁",27.72,109.19]],[["兴义",25.09,104.9,"黔西南"],["兴仁",25.43,105.19,"黔西南"],["凯里",26.58,107.98,"黔东南"],["都匀",26.26,107.52,"黔南"],["福泉",26.7,107.51,"黔南"],["清镇",26.55,106.47,"贵阳"],["盘州",25.71,104.47,"六盘水"],["赤水",28.59,105.7,"遵义"],["仁怀",27.8,106.41,"遵义"],["黔西",27.02,106.04,"毕节"]]],["云南",[["昆明",25.04,102.71,1],["曲靖",25.5,103.8],["玉溪",24.35,102.54],["保山",25.11,99.17],["昭通",27.34,103.72],["丽江",26.87,100.23],["普洱",22.78,100.97],["临沧",23.89,100.09]],[["宣威",26.23,104.1,"曲靖"],["楚雄",25.04,101.55,"楚雄"],["禄丰",25.14,102.08,"楚雄"],["个旧",23.36,103.15,"红河"],["开远",23.71,103.26,"红河"],["蒙自",23.37,103.39,"红河"],["弥勒",24.41,103.44,"红河"],["文山",23.37,104.24,"文山"],["景洪",22,100.8,"西双版纳"],["大理",25.59,100.24,"大理"],["瑞丽",24.01,97.86,"德宏"],["芒",24.44,98.58,"德宏"],["泸水",25.85,98.85,"怒江"],["香格里拉",27.83,99.71,"迪庆"],["安宁",24.92,102.49,"昆明"],["水富",28.63,104.42,"昭通"],["腾冲",25.02,98.5,"保山"],["澄江",24.67,102.92,"玉溪"]]],["西藏",[["拉萨",29.66,91.13,1],["日喀则",29.27,88.89],["昌都",31.14,97.18],["林芝",29.65,94.36],["山南",29.24,91.77],["那曲",31.48,92.06]],[]],["陕西",[["西安",34.26,108.95,1],["铜川",34.92,108.98],["宝鸡",34.37,107.14],["咸阳",34.33,108.71],["渭南",34.5,109.5],["延安",36.6,109.49],["汉中",33.08,107.03],["榆林",38.29,109.74],["安康",32.69,109.03],["商洛",33.87,109.94]],[["兴平",34.3,108.49,"咸阳"],["彬州",35.03,108.08,"咸阳"],["韩城",35.48,110.45,"渭南"],["华阴",34.57,110.09,"渭南"],["神木",38.84,110.5,"榆林"],["旬阳",32.83,109.37,"安康"],["子长",37.14,109.68,"延安"]]],["甘肃",[["兰州",36.06,103.82,1],["嘉峪关",39.79,98.28],["金昌",38.51,102.19],["白银",36.55,104.17],["天水",34.58,105.72],["武威",37.93,102.63],["张掖",38.93,100.46],["平凉",35.54,106.68],["酒泉",39.74,98.51],["庆阳",35.73,107.64],["定西",35.58,104.63],["陇南",33.39,104.93]],[["玉门",40.29,97.04,"酒泉"],["敦煌",40.14,94.66,"酒泉"],["临夏",35.6,103.21,"临夏"],["合作",34.99,102.91,"甘南"],["华亭",35.22,106.65,"平凉"]]],["青海",[["西宁",36.62,101.78,1],["海东",36.5,102.1]],[["同仁",35.52,102.02,"黄南"],["玉树",33,97.01,"玉树"],["格尔木",36.4,94.91,"海西"],["德令哈",37.37,97.37,"海西"],["茫崖",38.25,90.86,"海西"]]],["宁夏",[["银川",38.47,106.28,1],["石嘴山",39.01,106.38],["吴忠",37.99,106.2],["固原",36,106.29],["中卫",37.51,105.19]],[["灵武",38.09,106.33,"银川"],["青铜峡",38.02,106.08,"吴忠"]]],["新疆",[["乌鲁木齐",43.79,87.62,1],["克拉玛依",45.6,84.87],["吐鲁番",42.95,89.18],["哈密",42.83,93.51]],[["石河子",44.31,86.04,""],["阿拉尔",40.54,81.29,""],["图木舒克",39.87,79.08,""],["五家渠",44.17,87.53,""],["北屯",47.35,87.82,""],["铁门关",41.83,85.5,""],["双河",44.84,82.35,""],["可克达拉",43.68,80.64,""],["昆玉",37.21,79.29,""],["胡杨河",44.69,84.83,""],["昌吉",44.01,87.3,"昌吉"],["阜康",44.15,87.98,"昌吉"],["博乐",44.9,82.07,"博尔塔拉"],["阿拉山口",45.17,82.57,"博尔塔拉"],["库尔勒",41.76,86.15,"巴音郭楞"],["阿克苏",41.17,80.26,"阿克苏"],["库车",41.72,82.96,"阿克苏"],["阿图什",39.71,76.17,"克孜勒苏"],["喀什",39.47,75.99,"喀什"],["和田",37.11,79.93,"和田"],["伊宁",43.92,81.32,"伊犁"],["奎屯",44.42,84.9,"伊犁"],["霍尔果斯",44.2,80.42,"伊犁"],["塔城",46.75,82.98,"塔城"],["乌苏",44.43,84.68,"塔城"],["沙湾",44.33,85.62,"塔城"],["阿勒泰",47.85,88.14,"阿勒泰"]]],["台湾",[["台北",25.03,121.57,1],["新北",25.01,121.46],["桃园",24.99,121.3],["台中",24.15,120.68],["台南",22.99,120.21],["高雄",22.63,120.3],["基隆",25.13,121.74],["新竹",24.8,120.97],["嘉义",23.48,120.45]],[]],["香港",[["香港",22.32,114.17,1]],[]],["澳门",[["澳门",22.2,113.55,1]],[]]];
+const PROVINCES = CN_DATA.map(([name, cities, counties]) => ({
+  name,
+  cities: cities.map(c => ({ name: c[0], lat: c[1], lon: c[2], cap: !!c[3] })),
+  counties: counties.map(c => ({ name: c[0], lat: c[1], lon: c[2], p: c[3] }))
+}));
+const ALL_CITIES = [];
+PROVINCES.forEach((p, pi) => {
+  p.cities.forEach(c => { c.prov = pi; c.level = 1; c.parent = ''; c.idx = ALL_CITIES.length; ALL_CITIES.push(c); });
+  p.counties.forEach(c => { c.prov = pi; c.level = 2; c.cap = false; c.idx = ALL_CITIES.length; ALL_CITIES.push(c); });
+});
+const DEFAULT_CITY = Math.max(0, ALL_CITIES.findIndex(c => c.name === '北京'));
+const NEW_YEAR_CN = Date.UTC(2027, 0, 1, 0, 0, 0) - 8 * 3600000;  // 北京时间 2027-01-01 00:00
+let selfIdx = -1;
+
+function nearestCity(lat, lon){
+  let best = 0, bestD = Infinity;
+  const cosLat = Math.cos(lat * Math.PI / 180);
+  for(let i = 0; i < ALL_CITIES.length; i++){
+    const c = ALL_CITIES[i];
+    const dlat = c.lat - lat;
+    const dlon = (c.lon - lon) * cosLat;
+    const d = dlat * dlat + dlon * dlon;
+    if(d < bestD){ bestD = d; best = i; }
+  }
+  return best;
+}
+
+function cityKind(c, p){
+  if(c.level === 2) return c.parent ? c.parent + '代管' : '省直辖县级市';
+  if(c.cap && p.cities.length === 1) return (p.name === '香港' || p.name === '澳门') ? '特别行政区' : '直辖市';
+  if(c.cap) return '省会';
+  return '地级市';
+}
+
+function renderProvinces(){
+  const wrap = $('#prov-list');
+  wrap.innerHTML = '';
+  PROVINCES.forEach((p) => {
+    const det = document.createElement('details');
+    det.className = 'prov';
+    const stat = [];
+    if(p.cities.length){
+      if(p.cities.length === 1 && (p.name === '香港' || p.name === '澳门')) stat.push('特别行政区');
+      else if(p.cities.length === 1 && ['北京','天津','上海','重庆'].indexOf(p.name) !== -1) stat.push('直辖市');
+      else stat.push(p.cities.length + ' 地级市');
+    }
+    if(p.counties.length) stat.push(p.counties.length + ' 县级市');
+    det.innerHTML =
+      '<summary class="prov-head"><span class="prov-name">' + p.name + '</span><span class="prov-stat">' + stat.join(' · ') + '</span></summary>' +
+      '<div class="prov-body"></div>';
+    const body = det.querySelector('.prov-body');
+    const addChip = (c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'city-chip' + (c.level === 2 ? ' lv2' : '') + (c.cap ? ' cap' : '');
+      b.dataset.idx = c.idx;
+      b.dataset.name = (c.name + ' ' + p.name).toLowerCase();
+      b.textContent = c.name;
+      b.title = cityKind(c, p);
+      b.addEventListener('click', () => {
+        store.set('ny2027:city2', c.idx);
+        setSelf(c.idx, 'manual');
+        toast('已切换到 ' + c.name);
+      });
+      body.appendChild(b);
+    };
+    p.cities.forEach(addChip);
+    p.counties.forEach(addChip);
+    wrap.appendChild(det);
+  });
+}
+
+function setSelf(idx, source){
+  if(idx < 0 || idx >= ALL_CITIES.length) idx = DEFAULT_CITY;
+  selfIdx = idx;
+  const c = ALL_CITIES[idx];
+  const p = PROVINCES[c.prov];
+  $('#my-city-name').textContent = c.name;
+  $('#my-city-meta').textContent = p.name + ' · ' + cityKind(c, p) + ' · 北京时间 UTC+8';
+  const kicker = source === 'gps' ? '定位成功 · 你所在的城市'
+    : source === 'ip' ? '网络定位 · 你所在的城市'
+    : source === 'default' ? '未获取到定位 · 默认城市'
+    : source === 'manual' ? '已手动切换 · 你所在的城市'
+    : '你所在的城市';
+  $('#my-city-kicker').textContent = kicker;
+  $('#others-count').textContent = (ALL_CITIES.length - 1) + ' 座城市 · ' + PROVINCES.length + ' 个省级行政区';
+  const prev = document.querySelector('.city-chip.self');
+  if(prev) prev.classList.remove('self');
+  const chip = document.querySelector('.city-chip[data-idx="' + idx + '"]');
+  if(chip){
+    chip.classList.add('self');
+    const det = chip.closest('.prov');
+    if(det) det.open = true;
+  }
+}
+
+function locateCity(force){
+  const kicker = $('#my-city-kicker');
+  const btn = $('#my-city-relocate');
+  // 手动选过的城市优先；点「重新定位」时忽略手动选择，重新索取定位
+  const saved = store.get('ny2027:city2', null);
+  if(!force && typeof saved === 'number' && ALL_CITIES[saved]){ setSelf(saved, 'saved'); return; }
+
+  let settled = false;
+  const done = () => { settled = true; if(btn) btn.disabled = false; };
+  const failDefault = () => {
+    if(settled) return;
+    done();
+    setSelf(DEFAULT_CITY, 'default');
+    if(kicker) kicker.textContent = '未能获取定位 · 默认城市';
+  };
+  // 后备：网络（IP）定位
+  const netFallback = () => {
+    if(settled) return;
+    if(kicker) kicker.textContent = '浏览器定位不可用，正在网络定位…';
+    let ctrl = null;
+    try{ ctrl = new AbortController(); }catch(e){}
+    const timer = setTimeout(() => { if(ctrl) ctrl.abort(); failDefault(); }, 4000);
+    fetch('https://ipwho.is/', ctrl ? { signal: ctrl.signal } : undefined)
+      .then(r => r.json())
+      .then(d => {
+        clearTimeout(timer);
+        if(settled) return;
+        if(d && d.success && d.country_code === 'CN' && typeof d.latitude === 'number' && typeof d.longitude === 'number'){
+          done();
+          setSelf(nearestCity(d.latitude, d.longitude), 'ip');
+        } else {
+          failDefault();
+        }
+      })
+      .catch(() => { clearTimeout(timer); failDefault(); });
+  };
+
+  if(!navigator.geolocation){ netFallback(); return; }
+  if(kicker) kicker.textContent = '正在请求定位…';
+  if(btn) btn.disabled = true;
+  // 第一步：直接向浏览器索取定位
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      if(settled) return;
+      done();
+      setSelf(nearestCity(pos.coords.latitude, pos.coords.longitude), 'gps');
+    },
+    err => {
+      if(settled) return;
+      // 第二步：浏览器定位被拒绝 / 超时 → 网络定位后备
+      netFallback();
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+  );
+}
+
+function initCitySearch(){
+  const input = $('#city-search');
+  if(!input) return;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.prov').forEach(det => {
+      const chips = det.querySelectorAll('.city-chip');
+      let any = false;
+      chips.forEach(ch => {
+        const match = !q || ch.dataset.name.indexOf(q) !== -1;
+        ch.style.display = match ? '' : 'none';
+        if(match){ any = true; shown++; }
+      });
+      det.style.display = any ? '' : 'none';
+      det.open = q ? any : !!det.querySelector('.city-chip.self');
+    });
+    $('#others-tip').textContent = q ? ('找到 ' + shown + ' 座城市') : '点击任意城市可设为「我所在的城市」';
+  });
+}
+
+function fmtLeft(ms){
+  if(ms <= 0) return null;
+  const total = Math.floor(ms / 1000);
+  const d = Math.floor(total / 86400);
+  const h = Math.floor(total % 86400 / 3600);
+  const m = Math.floor(total % 3600 / 60);
+  const s = total % 60;
+  return d > 0 ? (d + ' 天 ' + pad(h) + ':' + pad(m) + ':' + pad(s)) : (pad(h) + ':' + pad(m) + ':' + pad(s));
+}
+function fmtPast(ms){
+  const mins = Math.floor(ms / 60000);
+  const d = Math.floor(mins / 1440);
+  const h = Math.floor(mins % 1440 / 60);
+  const m = mins % 60;
+  if(d > 0) return '已跨年 ' + d + ' 天 ' + h + ' 小时';
+  if(h > 0) return '已跨年 ' + h + ' 小时 ' + m + ' 分';
+  return '已跨年 ' + Math.max(1, m) + ' 分钟';
+}
+
+function updateRelay(){
+  const now = Date.now();
+  const left = NEW_YEAR_CN - now;
+  const card = $('#my-city'), badge = $('#my-city-badge'), cd = $('#my-city-cd');
+  if(!card || !badge || !cd) return;
+  if(left > 0){
+    card.classList.remove('done');
+    badge.textContent = '倒计时';
+    cd.textContent = '还剩 ' + fmtLeft(left);
+  } else {
+    card.classList.add('done');
+    badge.textContent = '已进入 2027';
+    cd.textContent = fmtPast(now - NEW_YEAR_CN);
+  }
+}
+
+/* ================= 祝福语 ================= */
+const BLESSINGS = [
+  { cat: '文艺', scene: '适合发朋友圈', text: '旧岁落幕，烟火向星辰，所愿皆成真。' },
+  { cat: '文艺', scene: '适合发朋友圈', text: '岁岁常欢愉，年年皆胜意。' },
+  { cat: '文艺', scene: '适合写给自己', text: '愿你朝暮有清欢，三餐有味，岁岁平安，年年有余。' },
+  { cat: '文艺', scene: '适合发朋友圈', text: '2026 悄然收尾，2027 继续前行，愿被生活温柔以待。' },
+  { cat: '文艺', scene: '适合写给自己', text: '愿旧年的烦恼都清空，把新年的期待都装满。' },
+  { cat: '文艺', scene: '适合发朋友圈', text: '烟火起，照人间，举杯敬此年。' },
+  { cat: '朋友圈', scene: '适合发朋友圈', text: '2027，你好呀。' },
+  { cat: '朋友圈', scene: '适合发朋友圈', text: '羊年大吉，喜气洋洋，和和美美。' },
+  { cat: '朋友圈', scene: '适合发朋友圈', text: '新的一页，从今晚翻起。' },
+  { cat: '朋友圈', scene: '适合发朋友圈', text: '2026 再见，不送；2027 你好，请多关照。' },
+  { cat: '朋友圈', scene: '适合发朋友圈', text: '岁末将至，敬颂冬绥；2027，万事胜意。' },
+  { cat: '朋友', scene: '适合发给朋友', text: '新年快乐！愿你所愿皆真，岁岁如愿，日子滚烫，岁月安然。' },
+  { cat: '朋友', scene: '适合发给朋友', text: '2027，我们越过越好，所有期许都如约而至。' },
+  { cat: '朋友', scene: '适合发给朋友', text: '新的一年，继续热爱生活，积极向上。' },
+  { cat: '朋友', scene: '适合发给朋友', text: '愿新的一年，一路有爱有盼，岁岁无忧，好梦皆圆。' },
+  { cat: '长辈', scene: '适合发给长辈', text: '元旦安康，好好生活，好好爱自己，心怀期许。' },
+  { cat: '长辈', scene: '适合发给长辈', text: '风送吉祥，福运绵长，喜悦盈门。' },
+  { cat: '长辈', scene: '适合发给长辈', text: '愿你新岁美好常伴，身体健康，万事如意。' },
+  { cat: '长辈', scene: '适合发给长辈', text: '愿您岁岁平安，年年有余，羊年吉祥，福寿安康。' },
+  { cat: '同事', scene: '适合发给同事', text: '新岁启程，万事顺意，合作愉快。' },
+  { cat: '同事', scene: '适合发给同事', text: '旧岁千般皆如意，新年万事定称心。' },
+  { cat: '同事', scene: '适合发给同事', text: '愿新的一年，事事顺遂，吉祥绵绵，四季皆安好。' }
+];
+const CATS = ['全部', '文艺', '朋友圈', '朋友', '长辈', '同事'];
+let curCat = '全部';
+let curBless = 0;
+let blessOutTimer = null;
+
+function buildChips(){
+  const wrap = $('#bless-chips');
+  CATS.forEach(cat => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (cat === curCat ? ' on' : '');
+    b.textContent = cat;
+    b.addEventListener('click', () => {
+      curCat = cat;
+      wrap.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      pickBlessing();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function pool(){
+  return curCat === '全部' ? BLESSINGS : BLESSINGS.filter(b => b.cat === curCat);
+}
+
+function showBlessing(b){
+  const el = $('#bless-text');
+  el.classList.add('out');
+  clearTimeout(blessOutTimer);
+  blessOutTimer = setTimeout(() => {
+    el.textContent = b.text;
+    $('#bless-meta').textContent = b.cat + ' · ' + b.scene;
+    el.classList.remove('out');
+  }, reduceMotion ? 0 : 220);
+}
+
+function pickBlessing(){
+  const p = pool();
+  if(!p.length) return;
+  let next = curBless;
+  if(p.length > 1){
+    let guard = 0;
+    while(next === curBless && guard++ < 20){ next = Math.floor(Math.random() * p.length); }
+  }
+  curBless = next;
+  showBlessing(p[next]);
+}
+
+function copyText(text){
+  const done = () => toast('已复制');
+  const fallback = () => {
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }catch(e){ toast('复制失败，请手动选择文字'); }
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function initBlessings(){
+  buildChips();
+  $('#bless-next').addEventListener('click', pickBlessing);
+  $('#bless-copy').addEventListener('click', () => copyText($('#bless-text').textContent));
+}
+
+/* ================= 仪式清单 ================= */
+const RITUALS = [
+  '给 2026 写一段一百字的总结',
+  '整理一遍手机相册，删掉一百张废片',
+  '给三位很久没联系的朋友发一句问候',
+  '写下一个 2027 年一定要完成的目标',
+  '12 月 31 日晚上看一场烟花（线下或线上）',
+  '做一顿比平时丰盛的饭',
+  '清掉一件一年没用过的东西',
+  '存下新年第一笔钱，哪怕只有一元',
+  '零点前对身边的人说一句「新年快乐」',
+  '在心愿墙留下一张便签'
+];
+function buildRitual(){
+  const list = $('#ritual-list');
+  const state = store.get('ny2027:ritual', {});
+  list.innerHTML = '';
+  RITUALS.forEach((txt, i) => {
+    const item = document.createElement('label');
+    item.className = 'ritual-item' + (state[i] ? ' done' : '');
+    item.innerHTML = '<input type="checkbox"' + (state[i] ? ' checked' : '') + '><span class="ritual-box"></span><span class="txt">' + txt + '</span>';
+    item.addEventListener('change', () => {
+      const st = store.get('ny2027:ritual', {});
+      if(item.querySelector('input').checked) st[i] = 1; else delete st[i];
+      store.set('ny2027:ritual', st);
+      item.classList.toggle('done', !!st[i]);
+      updateRitualProgress();
+      if(Object.keys(st).length === RITUALS.length){
+        toast('全部完成，新年快乐');
+        Fireworks.volley(4);
+      }
+    });
+    list.appendChild(item);
+  });
+  updateRitualProgress();
+}
+function updateRitualProgress(){
+  const st = store.get('ny2027:ritual', {});
+  const n = RITUALS.filter((_, i) => st[i]).length;
+  $('#ritual-num').innerHTML = n + '<small> / ' + RITUALS.length + '</small>';
+  $('#ritual-bar').style.width = (n / RITUALS.length * 100) + '%';
+}
+
+/* ================= 心愿墙 ================= */
+const NOTE_COLORS = ['#ffe9a8', '#ffd3de', '#c9f0ff', '#e0d5ff', '#cff5d8', '#ffe0c2'];
+const NOTE_KEY = 'ny2027:wishes';
+
+function seedWishes(){
+  const saved = store.get(NOTE_KEY, null);
+  if(saved) return saved;
+  const today = new Date();
+  const ds = today.getFullYear() + '.' + pad(today.getMonth() + 1) + '.' + pad(today.getDate());
+  const seeds = [
+    { id: 's1', text: '2027，少熬夜，多出门。', color: 0, date: ds },
+    { id: 's2', text: '把想做的事，真的做一件。', color: 2, date: ds },
+    { id: 's3', text: '家人平安，万事胜意。', color: 1, date: ds }
+  ];
+  store.set(NOTE_KEY, seeds);
+  return seeds;
+}
+
+function renderWishes(){
+  const board = $('#wish-board');
+  const list = seedWishes();
+  board.innerHTML = '';
+  if(!list.length){
+    board.innerHTML = '<p class="wish-empty">墙上还空着，写下第一张便签吧。</p>';
+  }
+  list.forEach((w, i) => {
+    const rot = ((w.id.charCodeAt(w.id.length - 1) + i) % 5 - 2) * 0.9;
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.style.setProperty('--c', NOTE_COLORS[w.color % NOTE_COLORS.length]);
+    note.style.setProperty('--rot', rot.toFixed(2) + 'deg');
+    note.innerHTML =
+      '<p class="note-text"></p>' +
+      '<div class="note-foot"><span>' + w.date + '</span><button class="note-del" type="button" aria-label="删除这张便签">×</button></div>';
+    note.querySelector('.note-text').textContent = w.text;
+    note.querySelector('.note-del').addEventListener('click', () => {
+      const cur = store.get(NOTE_KEY, []);
+      const next = cur.filter(x => x.id !== w.id);
+      store.set(NOTE_KEY, next);
+      renderWishes();
+      toast('已取下这张便签');
+    });
+    board.appendChild(note);
+  });
+  $('#wish-count').textContent = '墙上共有 ' + list.length + ' 张便签';
+}
+
+function initWishForm(){
+  const form = $('#wish-form');
+  const input = $('#wish-input');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if(!text){ toast('先写点什么吧'); input.focus(); return; }
+    const list = store.get(NOTE_KEY, []);
+    const now = new Date();
+    list.unshift({
+      id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      text: text.slice(0, 60),
+      color: Math.floor(Math.random() * NOTE_COLORS.length),
+      date: now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate())
+    });
+    store.set(NOTE_KEY, list);
+    input.value = '';
+    renderWishes();
+    toast('便签已贴上墙');
+  });
+}
+
+/* ================= 滚动 / 导航 / 交互 ================= */
+function initScroll(){
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('solid', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(el => io.observe(el));
+}
+
+function initFireworksUI(){
+  const hero = $('.hero');
+  $('#btn-fireworks').addEventListener('click', () => {
+    if(reduceMotion){ toast('已开启减少动态效果'); return; }
+    Fireworks.volley(5);
+  });
+  $('#fab').addEventListener('click', () => {
+    if(reduceMotion){ toast('已开启减少动态效果'); return; }
+    Fireworks.volley(3);
+  });
+  // 点击 Hero 空白处，在点击位置炸开一朵
+  hero.addEventListener('click', e => {
+    if(reduceMotion) return;
+    if(e.target.closest('button, a, input, .unit')) return;
+    Fireworks.burstAt(e.clientX, e.clientY);
+  });
+  // 自动氛围烟花
+  if(!reduceMotion){
+    setInterval(() => {
+      if(document.hidden || targetReached || Perf.state.low) return;
+      const y = window.scrollY, vh = window.innerHeight;
+      if(y < vh * 0.9) Fireworks.launch();
+    }, 5200);
+  }
+}
+
+/* ================= 横屏倒计时 ================= */
+function initFs(){
+  const fs = $('#fs');
+  const openBtn = $('#fs-open'), exitBtn = $('#fs-exit');
+  if(!fs || !openBtn) return;
+
+  // 竖屏握持时，把横屏内容自动旋转 90° 铺满屏幕；横屏握持时取消旋转
+  function updateRotation(){
+    if(!fs.classList.contains('on')){ fs.classList.remove('rot'); return; }
+    const portrait = window.innerHeight > window.innerWidth;
+    fs.classList.toggle('rot', portrait);
+  }
+  function lockLandscape(){
+    try{
+      if(screen.orientation && screen.orientation.lock){
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }catch(e){}
+  }
+  function unlockOrientation(){
+    try{
+      if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    }catch(e){}
+  }
+
+  function setOpen(on){
+    fs.classList.toggle('on', on);
+    fs.setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.body.classList.toggle('fs-lock', on);
+    if(on){
+      // 进入横屏模式直接全屏（无权限时静默降级为普通覆盖层）
+      const el = document.documentElement;
+      if(!document.fullscreenElement && el.requestFullscreen){
+        el.requestFullscreen().then(() => {
+          lockLandscape();
+          updateRotation();
+        }).catch(() => {});
+      } else {
+        lockLandscape();
+      }
+      updateRotation();
+      updateClock();
+      if(!reduceMotion) Fireworks.volley(2);
+    } else {
+      fs.classList.remove('rot');
+      unlockOrientation();
+      if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+  }
+  openBtn.addEventListener('click', () => setOpen(true));
+  exitBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && fs.classList.contains('on')) setOpen(false);
+  });
+  document.addEventListener('fullscreenchange', updateRotation);
+  // 旋转手机 / 窗口尺寸变化时自动切换旋转状态
+  let rotTimer = null;
+  const onResize = () => {
+    clearTimeout(rotTimer);
+    rotTimer = setTimeout(updateRotation, 80);
+  };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  // 点击空白处放烟花
+  fs.addEventListener('click', e => {
+    if(reduceMotion) return;
+    if(e.target.closest('button')) return;
+    Fireworks.burstAt(e.clientX, e.clientY);
+  });
+  // 横屏中的氛围烟花
+  if(!reduceMotion){
+    setInterval(() => {
+      if(!fs.classList.contains('on') || document.hidden || targetReached || Perf.state.low) return;
+      Fireworks.launch();
+    }, 3200);
+  }
+}
+
+/* ================= 启动 ================= */
+renderProvinces();
+locateCity();
+const relocBtn = $('#my-city-relocate');
+if(relocBtn) relocBtn.addEventListener('click', () => locateCity(true));
+initCitySearch();
+initBlessings();
+buildRitual();
+initWishForm();
+renderWishes();
+initScroll();
+initFireworksUI();
+initFs();
+
+updateClock();
+updateRelay();
+
+// 帧率 HUD
+Perf.onChange(updateHud);
+updateHud();
+setInterval(updateHud, 500);
+
+// 秒跳变对齐屏幕帧边界：120Hz 下每秒检查 120 次，仅在秒变化时写 DOM
+(function clockLoop(){
+  let lastSec = -1;
+  function frame(){
+    const sec = Math.floor(Date.now() / 1000);
+    if(sec !== lastSec){
+      lastSec = sec;
+      updateClock();
+      updateRelay();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// 首屏 1.2 秒后放两朵烟花开场
+if(!reduceMotion){
+  setTimeout(() => Fireworks.volley(2), 1200);
+}
+
+// 切回标签页时刷新
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden){ updateClock(); updateRelay(); }
+});
+
+})();
+</script>
+</body>
+</html>
